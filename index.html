@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>UniFit | Plataforma Fitness Inteligente e Treinos Personalizados</title>
+
+  <!-- SEO & PWA Meta Tags -->
+  <meta name="description"
+    content="Plataforma fitness de alta performance que utiliza algoritmos inteligentes para gerar treinos customizados para musculação, hipertrofia e definição com proteção articular.">
+  <meta name="keywords"
+    content="treino, musculacao, inteligencia artificial, hipertrofia, fitness, personal trainer, exercicios">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2964/2964514.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="UniFit - Inteligência e Fisiologia para Treinos Personalizados">
+  <meta property="og:description"
+    content="Gere seu treino de musculação personalizado em segundos com base em ciência, divisões estruturadas e volume adequado.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Leaflet CSS & JS (OpenStreetMap) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- UniFit Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Navigation Bar (Desktop) -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo-wrapper" onclick="showSection('landing-section'); return false;">
+        <!-- UniFit Logo -->
+        <img src="logo.jpg" alt="UniFit Logo" class="logo-icon-img">
+        <span>Uni<span class="highlight-neon">Fit</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active" onclick="showSection('landing-section'); return false;">Início</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('dashboard-section'); return false;">Dashboard</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('map-section'); return false;">📍 Localização</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('workout-builder-section'); return false;">Montar Treino</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('exercise-bank-section'); return false;">Exercícios</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('evolution-section'); return false;">Evolução</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('progress-section'); return false;">Progresso</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('profile-section'); return false;">Perfil</a></li>
+        <li><a href="#" class="nav-link" onclick="showSection('admin-section'); return false;">Admin</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn btn-secondary btn-sm" onclick="openModal('auth-modal')"><i class="fa-solid fa-user"></i> Entrar</button>
+        <button class="btn btn-primary btn-sm" onclick="openModal('onboarding-modal')"><i class="fa-solid fa-bolt"></i> Criar Ficha IA</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       SECTION 1: LANDING PAGE
+       ========================================================================== -->
+  <section id="landing-section" class="app-section active">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="badge badge-green" style="margin-bottom: 1.25rem;">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Algoritmo Fitness Fisiológico v5.0
+          </span>
+          <h1>Seu treino perfeito, baseado em <span class="text-green-gradient">Fisiologia e Ciência</span>.</h1>
+          <p>O UniFit analisa suas características biológicas, volume ideal, divisão semanal e limitações articulares para montar uma periodização de musculação segura, eficiente e personalizada.</p>
+
+          <div class="hero-ctas">
+            <button class="btn btn-primary btn-lg" onclick="openModal('onboarding-modal')">
+              <i class="fa-solid fa-bolt"></i> Montar Minha Ficha Inteligente
+            </button>
+            <button class="btn btn-secondary btn-lg" onclick="showSection('dashboard-section')">
+              <i class="fa-solid fa-chart-pie"></i> Ir ao Dashboard
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-preview-container">
+          <div class="hero-card-3d glass-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <div>
+                <span class="badge badge-green"><i class="fa-solid fa-location-dot"></i> UNIDADE MATRIZ</span>
+                <h3 style="margin-top: 0.4rem; font-size: 1.25rem;">Unidade Primo Ferreira</h3>
+              </div>
+              <i class="fa-solid fa-map-location-dot" style="font-size: 1.8rem; color: #4ADE80;"></i>
+            </div>
+
+            <div id="map"
+              style="height: 320px; width: 100%; border-radius: 10px; border: 1px solid rgba(74, 222, 128, 0.2); overflow: hidden; z-index: 1;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Bar Baseado em Dados Reais da Aplicação -->
+      <div class="stats-bar glass-panel">
+        <div class="stat-box">
+          <div class="stat-number" id="landing-stat-exercises">25+</div>
+          <div class="stat-label">Exercícios Anatômicos Catalogados</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Divisões Oficiais (Full Body a PPL)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Níveis de Volume (Baixo, Médio, Alto)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number" id="landing-stat-injuries">8</div>
+          <div class="stat-label">Regiões Articulares Protegidas</div>
+        </div>
+      </div>
+
+      <!-- Benefits Section -->
+      <div class="section-header">
+        <h2>Por que treinar com a metodologia <span class="text-green-gradient">UniFit</span>?</h2>
+        <p>Desenvolvido com rigor biomecânico para maximizar hipertrofia e proteger suas articulações.</p>
+      </div>
+
+      <div class="grid-4" style="margin-bottom: 5rem;">
+        <div class="glass-card feature-card">
+          <div class="feature-icon-wrapper"><i class="fa-solid fa-layer-group"></i></div>
+          <h3>Divisões Estruturadas</h3>
+          <p style="color: #9CA3AF; font-size: 0.95rem; margin-top: 0.5rem;">Escolha entre Full Body, Upper/Lower, PPL + Upper/Lower, ABC e AB com distribuição coerente de grupos musculares.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <div class="feature-icon-wrapper"><i class="fa-solid fa-sliders"></i></div>
+          <h3>Controle Real de Volume</h3>
+          <p style="color: #9CA3AF; font-size: 0.95rem; margin-top: 0.5rem;">Defina volume baixo, médio ou alto. O sistema ajusta efetivamente o número de séries por grupo muscular e previne overtraining.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <div class="feature-icon-wrapper"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Proteção Articular Ativa</h3>
+          <p style="color: #9CA3AF; font-size: 0.95rem; margin-top: 0.5rem;">Filtra automaticamente exercícios contraindicados para ombros, joelhos, coluna, punhos ou cotovelos sensíveis.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <div class="feature-icon-wrapper"><i class="fa-solid fa-arrows-rotate"></i></div>
+          <h3>Substituição com Justificativa</h3>
+          <p style="color: #9CA3AF; font-size: 0.95rem; margin-top: 0.5rem;">Substitua qualquer exercício no montador ou ao vivo, recebendo alternativas compatíveis e justificativa biomecânica.</p>
+        </div>
+      </div>
+
+      <!-- Demonstração das Divisões de Treino -->
+      <div class="section-header">
+        <h2>Divisões de Treino <span class="text-green-gradient">Disponíveis</span></h2>
+        <p>Organize suas sessões semanais conforme sua rotina e tempo de recuperação.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 5rem;">
+        <div class="glass-card" style="padding: 1.75rem;">
+          <span class="badge badge-green" style="margin-bottom: 0.5rem;">2 A 3 SESSÕES</span>
+          <h3>FULL BODY</h3>
+          <p style="color: #9CA3AF; font-size: 0.9rem; margin-top: 0.5rem;">Trabalha os principais grupos musculares em cada sessão. Ideal para quem busca alta eficiência em menos dias.</p>
+        </div>
+        <div class="glass-card" style="padding: 1.75rem;">
+          <span class="badge badge-green" style="margin-bottom: 0.5rem;">4 SESSÕES</span>
+          <h3>UPPER / LOWER</h3>
+          <p style="color: #9CA3AF; font-size: 0.9rem; margin-top: 0.5rem;">Alterna sessões de membros superiores e inferiores, permitindo 48 a 72h de descanso para cada segmento.</p>
+        </div>
+        <div class="glass-card" style="padding: 1.75rem;">
+          <span class="badge badge-green" style="margin-bottom: 0.5rem;">5 SESSÕES</span>
+          <h3>PPL + UPPER / LOWER</h3>
+          <p style="color: #9CA3AF; font-size: 0.9rem; margin-top: 0.5rem;">Push, Pull, Legs seguido por Upper e Lower. Alta especificidade e frequência balanceada em 5 dias.</p>
+        </div>
+      </div>
+
+      <!-- Pricing Plans -->
+      <div class="section-header">
+        <h2>Planos da <span class="text-green-gradient">Plataforma</span></h2>
+        <p>Acesso completo aos recursos inteligentes de treino e acompanhamento.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 5rem;">
+        <div class="glass-card pricing-card">
+          <div>
+            <span class="badge badge-gray">GRATUITO</span>
+            <div class="pricing-price">R$ 0 <span>/mês</span></div>
+            <ul style="list-style: none; color: #9CA3AF; line-height: 2.2; font-size: 0.95rem;">
+              <li><i class="fa-solid fa-check" style="color: #4ADE80; margin-right: 8px;"></i> 1 Ficha de Treino Inteligente</li>
+              <li><i class="fa-solid fa-check" style="color: #4ADE80; margin-right: 8px;"></i> Biblioteca Completa de Exercícios</li>
+              <li><i class="fa-solid fa-check" style="color: #4ADE80; margin-right: 8px;"></i> Dashboard de Acompanhamento</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary" style="margin-top: 2rem;" onclick="openModal('onboarding-modal')">Começar Grátis</button>
+        </div>
+
+        <div class="glass-card pricing-card featured">
+          <div>
+            <span class="badge badge-green">PRO ELITE (DEMONSTRAÇÃO)</span>
+            <div class="pricing-price">R$ 29,90 <span>/mês</span></div>
+            <ul style="list-style: none; color: #FFFFFF; line-height: 2.2; font-size: 0.95rem;">
+              <li><i class="fa-solid fa-check" style="color: #4ADE80; margin-right: 8px;"></i> Fichas Ilimitadas no Montador</li>
+              <li><i class="fa-solid fa-check" style="color: #4ADE80; margin-right: 8px;"></i> Todas as 5 Divisões Oficiais</li>
+              <li><i class="fa-solid fa-check" style="color: #4ADE80; margin-right: 8px;"></i> Modo de Treino ao Vivo com Pausa</li>
+              <li><i class="fa-solid fa-check" style="color: #4ADE80; margin-right: 8px;"></i> Detecção Automática de Recordes (PRs)</li>
+              <li><i class="fa-solid fa-check" style="color: #4ADE80; margin-right: 8px;"></i> Histórico, Gráficos e Galeria de Fotos</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" style="margin-top: 2rem;" onclick="openCheckoutModal('pro_elite')">Testar Plano Pro Elite</button>
+        </div>
+
+        <div class="glass-card pricing-card">
+          <div>
+            <span class="badge badge-gray">PERSONAL / COACH (DEMO)</span>
+            <div class="pricing-price">R$ 89,90 <span>/mês</span></div>
+            <ul style="list-style: none; color: #9CA3AF; line-height: 2.2; font-size: 0.95rem;">
+              <li><i class="fa-solid fa-check" style="color: #4ADE80; margin-right: 8px;"></i> Recursos do Pro Elite</li>
+              <li><i class="fa-solid fa-check" style="color: #4ADE80; margin-right: 8px;"></i> Múltiplos Alunos no Painel Admin</li>
+              <li><i class="fa-solid fa-check" style="color: #4ADE80; margin-right: 8px;"></i> Relatórios de Sobrecarga e Volume</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary" style="margin-top: 2rem;" onclick="openCheckoutModal('personal')">Testar Plano Coach</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION: MAPA E LOCALIZAÇÃO DE COORDENADAS
+       ========================================================================== -->
+  <section id="map-section" class="app-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nossa <span class="text-green-gradient">Unidade Primo Ferreira</span></h2>
+        <p>Confira a localização da nossa unidade principal no mapa abaixo.</p>
+      </div>
+
+      <div class="glass-panel" style="padding: 2rem; margin-bottom: 3rem;">
+        <div id="sec-map"
+          style="height: 500px; width: 100%; border-radius: 12px; border: 1px solid rgba(74, 222, 128, 0.3); overflow: hidden; z-index: 1;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 2: DASHBOARD INTELIGENTE
+       ========================================================================== -->
+  <section id="dashboard-section" class="app-section">
+    <div class="container">
+      <!-- Mensagem de Boas-vindas para Novos Usuários -->
+      <div id="dash-new-user-banner" class="glass-panel" style="display: none; padding: 1.5rem 2rem; margin-bottom: 2rem; border-color: rgba(74, 222, 128, 0.5); background: rgba(34, 197, 94, 0.08);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h3 style="color: var(--neon-green); margin-bottom: 0.35rem;"><i class="fa-solid fa-hand-sparkles"></i> Bem-vindo ao UniFit!</h3>
+            <p style="color: #D1D5DB; margin: 0; font-size: 0.95rem;">Sua ficha inicial já foi calculada. Clique em <strong>"Começar Treino de Hoje"</strong> para registrar sua primeira série e iniciar seu histórico real de evolução!</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="startTodayWorkoutSession()"><i class="fa-solid fa-play"></i> Iniciar Primeiro Treino</button>
+        </div>
+      </div>
+
+      <div class="dash-welcome">
+        <div>
+          <h2>Olá, <span id="dash-user-name" class="text-green-gradient">Carlos</span>! 👋</h2>
+          <p style="color: #9CA3AF;" id="dash-user-subtext">Seu objetivo: <strong id="dash-goal-text" style="color:#FFFFFF;">Hipertrofia</strong> • Pronto para evoluir hoje?</p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="showSection('workout-builder-section')"><i class="fa-solid fa-sliders"></i> Montador de Treino</button>
+          <button class="btn btn-primary btn-lg" onclick="startTodayWorkoutSession()">
+            <i class="fa-solid fa-play"></i> COMEÇAR TREINO DE HOJE
+          </button>
+        </div>
+      </div>
+
+      <!-- CARD EM ALTO DESTAQUE: TREINO DE HOJE -->
+      <div class="glass-panel"
+        style="padding: 2rem; margin-bottom: 2.5rem; border: 2px solid var(--primary-green); box-shadow: 0 0 30px var(--accent-glow);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+          <div>
+            <span class="badge badge-green"><i class="fa-solid fa-star"></i> TREINO DE HOJE PROGRAMADO</span>
+            <h3 id="today-workout-title" style="font-size: 1.8rem; margin-top: 0.5rem; color: #FFFFFF;">Treino A - Peito, Ombros e Tríceps</h3>
+          </div>
+          <button class="btn btn-primary btn-lg" onclick="startTodayWorkoutSession()">
+            <i class="fa-solid fa-fire"></i> INICIAR AGORA
+          </button>
+        </div>
+
+        <!-- Meta dados do treino de hoje -->
+        <div class="grid-4"
+          style="margin-bottom: 1.5rem; background: rgba(15,23,42,0.6); padding: 1.25rem; border-radius: 12px;">
+          <div>
+            <div style="font-size: 0.75rem; color: #9CA3AF;">EXERCÍCIOS</div>
+            <div id="today-ex-count" style="font-weight: 700; font-size: 1.2rem; color: #FFFFFF;">5 Exercícios</div>
+          </div>
+          <div>
+            <div style="font-size: 0.75rem; color: #9CA3AF;">TEMPO ESTIMADO</div>
+            <div id="today-est-time" style="font-weight: 700; font-size: 1.2rem; color: #4ADE80;">50 Min</div>
+          </div>
+          <div>
+            <div style="font-size: 0.75rem; color: #9CA3AF;">GRUPOS MUSCULARES</div>
+            <div id="today-muscles" style="font-weight: 700; font-size: 1rem; color: #FFFFFF;">Peito, Ombros, Tríceps</div>
+          </div>
+          <div>
+            <div style="font-size: 0.75rem; color: #9CA3AF;">DIVISÃO & VOLUME</div>
+            <div id="today-split-name" style="font-weight: 700; font-size: 1rem; color: #4ADE80;">Upper / Lower • Médio</div>
+          </div>
+        </div>
+
+        <!-- Lista de exercícios do treino de hoje -->
+        <div id="today-workout-exercises-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Dash Stats Grid (Dados Reais do Usuário) -->
+      <div class="dash-stats-grid">
+        <div class="glass-card dash-card-stat">
+          <div class="dash-stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <div>
+            <div style="font-size: 0.8rem; color: #9CA3AF;">FREQUÊNCIA SEMANAL</div>
+            <div id="dash-weekly-freq" style="font-size: 1.3rem; font-weight: 700; color: #FFFFFF;">0 / 4 Treinos</div>
+          </div>
+        </div>
+        <div class="dash-card-stat glass-card">
+          <div class="dash-stat-icon"><i class="fa-solid fa-dumbbell"></i></div>
+          <div>
+            <div style="font-size: 0.8rem; color: #9CA3AF;">VOLUME REGISTRADO</div>
+            <div id="dash-total-tonnage" style="font-size: 1.3rem; font-weight: 700; color: #4ADE80;">0 kg</div>
+          </div>
+        </div>
+        <div class="dash-card-stat glass-card">
+          <div class="dash-stat-icon"><i class="fa-solid fa-fire"></i></div>
+          <div>
+            <div style="font-size: 0.8rem; color: #9CA3AF;">CONSISTÊNCIA</div>
+            <div id="dash-streak" style="font-size: 1.3rem; font-weight: 700; color: #4ADE80;">0 Dias</div>
+          </div>
+        </div>
+        <div class="dash-card-stat glass-card">
+          <div class="dash-stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <div style="font-size: 0.8rem; color: #9CA3AF;">PROTEÇÃO ARTICULAR</div>
+            <div id="dash-injuries-count" style="font-size: 1.1rem; font-weight: 700; color: #4ADE80;">Ativa</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- XP & Level Progress Bar -->
+      <div class="glass-panel" style="padding: 1.5rem; margin-bottom: 2.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+          <div style="font-weight: 700; color: #FFFFFF;" id="dash-level-title">Nível 1 • Iniciante Consciente</div>
+          <span class="badge badge-green" id="dash-xp-badge">+250 XP para o Próximo Nível</span>
+        </div>
+        <div style="width: 100%; height: 12px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden;">
+          <div id="dash-xp-progress" style="width: 20%; height: 100%; background: linear-gradient(90deg, #22C55E, #4ADE80); transition: width 0.5s ease;"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Último Treino Realizado -->
+        <div class="glass-panel" style="padding: 1.75rem;">
+          <h3 style="margin-bottom: 1.25rem;"><i class="fa-solid fa-clock-rotate-left" style="color: #4ADE80;"></i> Último Treino Realizado</h3>
+          <div id="dash-last-workout-box">
+            <div style="background: rgba(30,41,59,0.4); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-color);">
+              <div style="font-size: 0.85rem; color: #9CA3AF;" id="dash-last-date">-</div>
+              <div style="font-weight: 700; font-size: 1.15rem; color: #FFFFFF;" id="dash-last-title">Nenhum treino concluído ainda</div>
+              <div style="display: flex; justify-content: space-between; margin-top: 0.75rem; font-size: 0.9rem; color: #4ADE80;">
+                <span id="dash-last-duration">⏱️ 0 min</span>
+                <span id="dash-last-tonnage">🏋️ 0 kg</span>
+                <span id="dash-last-xp">+0 XP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recordes Pessoais no Dashboard -->
+          <div style="margin-top: 1.5rem;">
+            <h4 style="color: #FBBF24; margin-bottom: 0.75rem;"><i class="fa-solid fa-trophy"></i> Recordes Pessoais Recentes (PRs)</h4>
+            <div id="dash-prs-list" style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Meta Semanal & Assistente -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div class="glass-panel" style="padding: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <h3 style="margin: 0;"><i class="fa-solid fa-bullseye" style="color: #4ADE80;"></i> Meta Semanal</h3>
+              <span class="badge badge-green" id="dash-weekly-target-badge">Meta: 4 Treinos</span>
+            </div>
+            <p id="dash-weekly-goal-desc" style="color: #9CA3AF; font-size: 0.9rem; margin-bottom: 1rem;">Complete suas sessões semanais respeitando o intervalo de recuperação.</p>
+            <div style="background: rgba(15,23,42,0.6); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-color);">
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                <span style="color:#9CA3AF;">Progresso da Semana:</span>
+                <strong id="dash-weekly-pct-text" style="color:#4ADE80;">0%</strong>
+              </div>
+              <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden;">
+                <div id="dash-weekly-progress-bar" style="width: 0%; height: 100%; background: #4ADE80; transition: width 0.4s ease;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Assistente Fitness -->
+          <div class="glass-panel" style="padding: 1.5rem;">
+            <h3 style="margin-bottom: 0.75rem;"><i class="fa-solid fa-robot" style="color: #4ADE80;"></i> Assistente de Fisiologia</h3>
+            <p style="color: #9CA3AF; font-size: 0.9rem; margin-bottom: 1rem;">Orientações técnicas sobre cadência, respiração e substituições de exercícios baseadas em evidências.</p>
+            <button class="btn btn-outline-green" style="width: 100%;" onclick="toggleAIChatWindow()">
+              <i class="fa-solid fa-comments"></i> Abrir Assistente Fitness
+            </button>
+          </div>
+
+          <!-- Localização da Academia -->
+          <div class="glass-panel" style="padding: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <div>
+                <span class="badge badge-green"><i class="fa-solid fa-location-dot"></i> UNIDADE PRIMO FERREIRA</span>
+              </div>
+              <i class="fa-solid fa-map" style="color: #4ADE80;"></i>
+            </div>
+            <div id="dash-map" style="height: 180px; width: 100%; border-radius: 10px; border: 1px solid rgba(74, 222, 128, 0.2); overflow: hidden; z-index: 1;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 3: WORKOUT SESSION PLAYER (MODO DE TREINO AO VIVO)
+       ========================================================================== -->
+  <section id="workout-player-section" class="app-section">
+    <div class="container workout-player-container">
+
+      <!-- Session Header Bar com Timer e Controles -->
+      <div class="glass-panel"
+        style="padding: 1.25rem 2rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem;">
+            <span class="badge badge-green" id="player-ex-category">PEITO</span>
+            <span id="player-session-status" class="player-status-badge status-running">
+              <i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i> EM EXECUÇÃO
+            </span>
+            <span id="player-elapsed-timer" style="font-weight: 700; color: #FFFFFF; font-size: 1rem;">⏱️ 00:00</span>
+          </div>
+          <h2 id="player-ex-name" style="font-size: 1.7rem; margin: 0;">Supino Reto com Barra</h2>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+          <button class="btn btn-secondary btn-sm" id="btn-player-pause" onclick="handleTogglePauseSession()">
+            <i class="fa-solid fa-pause"></i> Pausar
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="openCurrentExerciseSwapModal()">
+            <i class="fa-solid fa-arrows-rotate"></i> Substituir Exercício
+          </button>
+          <span id="workout-session-progress-text" style="color: #4ADE80; font-weight: 700;">0% Concluído</span>
+          <button class="btn btn-primary btn-sm" onclick="finishCurrentWorkoutSession()">
+            <i class="fa-solid fa-flag-checkered"></i> Finalizar Treino
+          </button>
+        </div>
+      </div>
+
+      <!-- Workout Overall Progress Bar -->
+      <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 999px; margin-bottom: 1.5rem; overflow: hidden;">
+        <div id="workout-session-progress-bar" style="width: 0%; height: 100%; background: #4ADE80; transition: width 0.3s ease;"></div>
+      </div>
+
+      <!-- BANNER HISTÓRICO ANTERIOR DO EXERCÍCIO -->
+      <div id="player-ex-history-banner" style="background: rgba(15,23,42,0.6); padding: 0.75rem 1.25rem; border-radius: 10px; margin-bottom: 1rem; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.85rem; color: #9CA3AF;"><i class="fa-solid fa-clock-rotate-left" style="color: #4ADE80;"></i> DESEMPENHO ANTERIOR: <strong id="player-ex-history-text" style="color: #FFFFFF;">Primeiro registro deste exercício</strong></span>
+        <span class="badge badge-gray" id="player-ex-equipment-tag">Barra</span>
+      </div>
+
+      <!-- BANNER PRÓXIMO EXERCÍCIO -->
+      <div id="player-next-exercise-banner"
+        style="background: rgba(30,41,59,0.5); padding: 0.75rem 1.25rem; border-radius: 10px; margin-bottom: 1.5rem; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.85rem; color: #9CA3AF;">A SEGUIR: <strong id="player-next-ex-name" style="color: #FFFFFF;">Supino Inclinado com Halteres</strong></span>
+        <span class="badge badge-gray" id="player-next-ex-cat">Peito</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Visual & Instruções -->
+        <div>
+          <div class="exercise-header-visual">
+            <div id="player-ex-visual">
+              <!-- SVG Visual -->
+            </div>
+          </div>
+
+          <div class="glass-panel" style="padding: 1.5rem;">
+            <h4 style="margin-bottom: 0.75rem; color: #4ADE80;"><i class="fa-solid fa-list-check"></i> Execução Correta:</h4>
+            <ol id="player-ex-instructions" style="color: #9CA3AF; padding-left: 1.25rem; font-size: 0.9rem; line-height: 1.6;">
+              <!-- Dynamic instructions -->
+            </ol>
+            <div style="margin-top: 1rem; font-size: 0.85rem; color: #6B7280;">
+              Equipamento necessário: <span id="player-ex-equipment" style="color: #FFFFFF;">Barra</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Registro de Séries & Cronômetro -->
+        <div>
+          <!-- Rest Timer Box -->
+          <div id="player-rest-timer-box" class="rest-timer-box" style="display: none;">
+            <div style="font-size: 0.85rem; color: #4ADE80; font-weight: 700; margin-bottom: 1rem; text-transform: uppercase;">
+              Descanso Entre Séries
+            </div>
+            <svg class="timer-circle-svg" viewBox="0 0 100 100">
+              <circle class="timer-circle-bg" cx="50" cy="50" r="45" />
+              <circle id="timer-circle-progress" class="timer-circle-progress" cx="50" cy="50" r="45" />
+            </svg>
+            <div id="timer-display-text" class="timer-display">60s</div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn btn-secondary btn-sm" onclick="workoutSessionInstance.addTenSecondsToRestTimer(updateTimerDisplayUI)">+10s</button>
+              <button class="btn btn-secondary btn-sm" onclick="workoutSessionInstance.stopRestTimer(); document.getElementById('player-rest-timer-box').style.display='none';">Pular Descanso</button>
+            </div>
+          </div>
+
+          <!-- Set Table -->
+          <div class="glass-panel" style="padding: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <h3 style="margin: 0;">Registro Individual de Séries</h3>
+              <span style="font-size: 0.8rem; color: #9CA3AF;">Salvo automaticamente</span>
+            </div>
+            <div class="table-responsive">
+              <table class="set-table">
+                <thead>
+                  <tr>
+                    <th>Série</th>
+                    <th>Carga (kg)</th>
+                    <th>Reps</th>
+                    <th>Conclusão</th>
+                  </tr>
+                </thead>
+                <tbody id="player-sets-tbody">
+                  <!-- Dynamically populated sets -->
+                </tbody>
+              </table>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 1.5rem;">
+              <button class="btn btn-secondary" onclick="prevExercise()"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+              <button class="btn btn-primary" onclick="nextExercise()">Próximo Exercício <i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 4: MONTADOR DE TREINOS PERSONALIZADOS
+       ========================================================================== -->
+  <section id="workout-builder-section" class="app-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Montador de Treinos <span class="text-green-gradient">Personalizados</span></h2>
+        <p>Crie, personalize divisões, ajuste o volume (baixo, médio, alto) e organize cada exercício da sua ficha.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 3rem;">
+        <!-- Formulário de Criação / Edição de Treino -->
+        <div class="glass-panel" style="padding: 2rem;">
+          <h3><i class="fa-solid fa-pen-to-square" style="color: #4ADE80;"></i> Configurar Treino</h3>
+          <form style="margin-top: 1.5rem;" onsubmit="handleSaveCustomWorkout(event)">
+            <input type="hidden" id="builder-workout-id" value="">
+
+            <div class="form-group">
+              <label class="form-label">Nome do Treino</label>
+              <input type="text" id="builder-title" class="form-control" placeholder="ex: Treino A - Peito e Tríceps" required>
+            </div>
+
+            <!-- Seleção de Divisão de Treino -->
+            <div class="form-group">
+              <label class="form-label">Divisão de Treino</label>
+              <select id="builder-division" class="form-control" onchange="handleBuilderDivisionChange(this.value)">
+                <option value="upper_lower">Upper / Lower (Membros Superiores e Inferiores)</option>
+                <option value="full_body">Full Body (Corpo Inteiro por Sessão)</option>
+                <option value="ppl_upper_lower">PPL + Upper / Lower (5 Sessões Semanais)</option>
+                <option value="abc">ABC (3 Sessões Distintas)</option>
+                <option value="ab">AB (2 Sessões Alternadas)</option>
+                <option value="custom">Personalizada</option>
+              </select>
+              <p id="builder-division-desc" style="font-size: 0.8rem; color: #9CA3AF; margin-top: 0.4rem;"></p>
+            </div>
+
+            <!-- Seleção de Volume de Treino -->
+            <div class="form-group">
+              <label class="form-label">Volume de Treino Obrigatório</label>
+              <div class="grid-3" style="gap: 0.5rem; margin-top: 0.35rem;">
+                <div class="selector-card" id="vol-card-baixo" onclick="selectBuilderVolume('baixo')">
+                  <h4>Volume Baixo</h4>
+                  <p>2 a 3 séries por exercício. Enxuto e rápido.</p>
+                </div>
+                <div class="selector-card selected" id="vol-card-medio" onclick="selectBuilderVolume('medio')">
+                  <h4>Volume Médio</h4>
+                  <p>3 a 4 séries. Estímulo e recuperação ideais.</p>
+                </div>
+                <div class="selector-card" id="vol-card-alto" onclick="selectBuilderVolume('alto')">
+                  <h4>Volume Alto</h4>
+                  <p>4 a 5 séries. Exige alta capacidade de recuperação.</p>
+                </div>
+              </div>
+              <input type="hidden" id="builder-volume" value="medio">
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Objetivo Principal</label>
+                <select id="builder-goal" class="form-control" onchange="handleBuilderGoalChange(this.value)">
+                  <option value="Hipertrofia">Hipertrofia</option>
+                  <option value="Força">Ganho de Força</option>
+                  <option value="Resistência">Resistência Muscular</option>
+                  <option value="Condicionamento">Condicionamento / Definição</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Nível de Experiência</label>
+                <select id="builder-level" class="form-control">
+                  <option value="Iniciante">Iniciante (&lt; 6 meses)</option>
+                  <option value="Intermediário" selected>Intermediário (6m a 2 anos)</option>
+                  <option value="Avançado">Avançado (&gt; 2 anos)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Exercícios Selecionados -->
+            <div style="margin-bottom: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+                <label class="form-label" style="margin: 0;">Exercícios da Sessão (<span id="builder-ex-count">0</span>)</label>
+                <div style="display: flex; gap: 0.5rem;">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openAddExerciseModal()">
+                    <i class="fa-solid fa-plus"></i> Adicionar Exercício
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="generateAutoExercisesForBuilder()">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Sugerir por IA
+                  </button>
+                </div>
+              </div>
+
+              <div id="builder-selected-exercises-list">
+                <!-- Dynamically rendered with reorder up/down and swap buttons -->
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fa-solid fa-floppy-disk"></i> Salvar Treino Personalizado
+            </button>
+          </form>
+        </div>
+
+        <!-- Meus Treinos Salvos -->
+        <div class="glass-panel" style="padding: 2rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;">
+            <h3 style="margin: 0;"><i class="fa-solid fa-folder-open" style="color: #4ADE80;"></i> Meus Treinos Salvos</h3>
+            <button class="btn btn-secondary btn-sm" onclick="resetBuilderFormToNew()"><i class="fa-solid fa-plus"></i> Novo Treino</button>
+          </div>
+          <div id="custom-workouts-list" style="display: flex; flex-direction: column; gap: 1rem;">
+            <!-- Dynamically rendered -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 5: BIBLIOTECA DE EXERCÍCIOS & BUSCA
+       ========================================================================== -->
+  <section id="exercise-bank-section" class="app-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Biblioteca Profissional de <span class="text-green-gradient">Exercícios</span></h2>
+        <p>Guia anatômico completo com execução, biomecânica, respiração, erros comuns e alternativas.</p>
+      </div>
+
+      <!-- Barra de Busca Rápida e Filtros -->
+      <div class="glass-panel" style="padding: 1.5rem; margin-bottom: 2rem;">
+        <div class="grid-2" style="margin-bottom: 1rem;">
+          <div>
+            <label class="form-label"><i class="fa-solid fa-magnifying-glass"></i> Buscar por Nome do Exercício</label>
+            <input type="text" id="ex-search-input" class="form-control" placeholder="ex: Supino, Agachamento, Remada..." oninput="handleExerciseSearchFilter()">
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="form-label">Equipamento</label>
+              <select id="ex-equip-filter" class="form-control" onchange="handleExerciseSearchFilter()">
+                <option value="Todos">Todos os Equipamentos</option>
+                <option value="Barra">Barra</option>
+                <option value="Halteres">Halteres</option>
+                <option value="Máquina">Máquina</option>
+                <option value="Polia">Polia</option>
+                <option value="Peso Corporal">Peso Corporal</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Nível</label>
+              <select id="ex-level-filter" class="form-control" onchange="handleExerciseSearchFilter()">
+                <option value="Todos">Todos os Níveis</option>
+                <option value="Iniciante">Iniciante</option>
+                <option value="Intermediário">Intermediário</option>
+                <option value="Avançado">Avançado</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtros Rápidos por Categoria Muscular -->
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button class="btn btn-primary btn-sm cat-filter-btn" onclick="filterExerciseCategory(this, 'Todos')">Todos</button>
+          <button class="btn btn-secondary btn-sm cat-filter-btn" onclick="filterExerciseCategory(this, 'Peito')">Peito</button>
+          <button class="btn btn-secondary btn-sm cat-filter-btn" onclick="filterExerciseCategory(this, 'Costas')">Costas</button>
+          <button class="btn btn-secondary btn-sm cat-filter-btn" onclick="filterExerciseCategory(this, 'Pernas')">Pernas</button>
+          <button class="btn btn-secondary btn-sm cat-filter-btn" onclick="filterExerciseCategory(this, 'Ombros')">Ombros</button>
+          <button class="btn btn-secondary btn-sm cat-filter-btn" onclick="filterExerciseCategory(this, 'Bíceps')">Bíceps</button>
+          <button class="btn btn-secondary btn-sm cat-filter-btn" onclick="filterExerciseCategory(this, 'Tríceps')">Tríceps</button>
+          <button class="btn btn-secondary btn-sm cat-filter-btn" onclick="filterExerciseCategory(this, 'Abdômen')">Abdômen</button>
+          <button class="btn btn-secondary btn-sm cat-filter-btn" onclick="filterExerciseCategory(this, 'Glúteos')">Glúteos</button>
+        </div>
+      </div>
+
+      <!-- Grid de Exercícios -->
+      <div id="exercise-bank-grid" class="grid-3">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 6: EVOLUÇÃO FÍSICA E DESEMPENHO
+       ========================================================================== -->
+  <section id="evolution-section" class="app-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Acompanhamento da <span class="text-green-gradient">Sua Evolução</span></h2>
+        <p>Monitore peso corporal, tonelagem por sessão, progressão de carga por exercício e fotos de evolução.</p>
+      </div>
+
+      <!-- Filtros por Período de Dias (30, 90, 180, 365) -->
+      <div style="display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap;">
+        <button class="filter-period-btn active" onclick="setEvolutionPeriodFilter(this, 30)">30 Dias</button>
+        <button class="filter-period-btn" onclick="setEvolutionPeriodFilter(this, 90)">90 Dias</button>
+        <button class="filter-period-btn" onclick="setEvolutionPeriodFilter(this, 180)">180 Dias</button>
+        <button class="filter-period-btn" onclick="setEvolutionPeriodFilter(this, 365)">Todos os Registros</button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 2.5rem;">
+        <!-- Gráfico de Peso Corporal -->
+        <div class="glass-panel" style="padding: 2rem;">
+          <h3>Evolução de Peso Corporal (kg)</h3>
+          <div style="height: 280px; margin-top: 1.5rem;">
+            <canvas id="weightEvolutionChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Gráfico de Volume/Tonelagem -->
+        <div class="glass-panel" style="padding: 2rem;">
+          <h3>Volume de Carga por Treino (kg)</h3>
+          <div style="height: 280px; margin-top: 1.5rem;">
+            <canvas id="volumeEvolutionChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfico de Progressão de Carga por Exercício -->
+      <div class="glass-panel" style="padding: 2rem; margin-bottom: 2.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+          <div>
+            <h3><i class="fa-solid fa-chart-line" style="color: #38BDF8;"></i> Progressão de Carga por Exercício</h3>
+            <p style="color: #9CA3AF; font-size: 0.85rem; margin: 0;">Acompanhe a sobrecarga progressiva ao longo das sessões reais.</p>
+          </div>
+          <div style="min-width: 240px;">
+            <select id="progression-exercise-select" class="form-control" onchange="handleExerciseProgressionSelectChange(this.value)">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+        </div>
+        <div style="height: 280px;">
+          <canvas id="exerciseLoadProgressionChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Form para Registrar Medidas Corporais -->
+      <div class="glass-panel" style="padding: 2rem; margin-bottom: 2.5rem;">
+        <h3>Registrar Novas Medidas Corporais</h3>
+        <form style="margin-top: 1.5rem;" onsubmit="handleSaveMeasurementForm(event)">
+          <div class="grid-4">
+            <div class="form-group">
+              <label class="form-label">Peso Corporal (kg)</label>
+              <input type="number" step="0.1" id="m-weight" class="form-control" placeholder="ex: 76.5" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Braço Flexionado (cm)</label>
+              <input type="number" step="0.1" id="m-arm" class="form-control" placeholder="ex: 38.0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tórax / Peito (cm)</label>
+              <input type="number" step="0.1" id="m-chest" class="form-control" placeholder="ex: 102.0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Cintura (cm)</label>
+              <input type="number" step="0.1" id="m-waist" class="form-control" placeholder="ex: 80.0">
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label class="form-label">Quadril (cm)</label>
+              <input type="number" step="0.1" id="m-hips" class="form-control" placeholder="ex: 98.0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Coxas (cm)</label>
+              <input type="number" step="0.1" id="m-legs" class="form-control" placeholder="ex: 59.0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Panturrilhas (cm)</label>
+              <input type="number" step="0.1" id="m-calves" class="form-control" placeholder="ex: 38.0">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+            <i class="fa-solid fa-floppy-disk"></i> Salvar Medidas no Histórico
+          </button>
+        </form>
+      </div>
+
+      <!-- Galeria Privada de Fotos de Evolução -->
+      <div class="glass-panel" style="padding: 2rem; margin-bottom: 2.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+          <div>
+            <h3><i class="fa-solid fa-camera" style="color: #4ADE80;"></i> Registro Visual de Evolução</h3>
+            <p style="color: #9CA3AF; font-size: 0.85rem; margin: 0;">🔒 Armazenamento exclusivamente local no seu dispositivo para total privacidade.</p>
+          </div>
+          <label class="btn btn-secondary btn-sm" style="cursor: pointer;">
+            <i class="fa-solid fa-upload"></i> Adicionar Foto Local
+            <input type="file" accept="image/*" style="display: none;" onchange="handleUploadEvolutionPhoto(event)">
+          </label>
+        </div>
+        <div id="evolution-photos-container" class="evolution-photos-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- History Table -->
+      <div class="glass-panel" style="padding: 2rem;">
+        <h3 style="margin-bottom: 1.5rem;"><i class="fa-solid fa-calendar-days" style="color: #4ADE80;"></i> Histórico de Sessões Concluídas</h3>
+        <div class="table-responsive">
+          <table class="set-table" style="width: 100%;">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Treino</th>
+                <th>Duração</th>
+                <th>Volume Total</th>
+                <th>Séries</th>
+                <th>XP Ganhos</th>
+              </tr>
+            </thead>
+            <tbody id="workout-history-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 7: GAMIFICAÇÃO E PROGRESSO
+       ========================================================================== -->
+  <section id="progress-section" class="app-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Seu Progresso & <span class="text-green-gradient">Conquistas</span></h2>
+        <p>Incentivo à consistência saudável e à regularidade no treinamento de força.</p>
+      </div>
+
+      <!-- Dica Diária de Consistência e Recuperação -->
+      <div class="glass-panel" style="padding: 1.5rem 2rem; margin-bottom: 2rem; border-color: rgba(74, 222, 128, 0.3);">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <div style="font-size: 1.8rem; color: #4ADE80;"><i class="fa-solid fa-shield-heart"></i></div>
+          <div>
+            <h4 style="margin: 0; color: #FFFFFF; font-size: 1rem;">Consistência & Fisiologia</h4>
+            <p id="gamification-daily-tip" style="margin: 0.25rem 0 0 0; color: #9CA3AF; font-size: 0.9rem;">
+              O músculo cresce durante o descanso e o sono. Respeite os dias de intervalo entre treinos intensos da mesma musculatura.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Level & XP -->
+      <div class="glass-panel" style="padding: 2rem; margin-bottom: 2.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <span class="badge badge-green" style="margin-bottom: 0.5rem;">SISTEMA DE NÍVEIS</span>
+            <h3 id="gamification-level-title" style="font-size: 1.6rem;">Nível 1 • Iniciante Consciente</h3>
+          </div>
+          <div id="gamification-xp-summary" style="font-size: 1.1rem; color: #4ADE80; font-weight: 700;">
+            0 XP Acumulados
+          </div>
+        </div>
+        <div style="width: 100%; height: 14px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; margin-bottom: 0.5rem;">
+          <div id="gamification-xp-bar" style="width: 10%; height: 100%; background: linear-gradient(90deg, #22C55E, #4ADE80); transition: width 0.5s ease;"></div>
+        </div>
+      </div>
+
+      <!-- Missões Semanais Baseadas em Dados Reais -->
+      <div class="glass-panel" style="padding: 2rem; margin-bottom: 2.5rem;">
+        <h3 style="margin-bottom: 1.5rem;"><i class="fa-solid fa-list-check" style="color: #4ADE80;"></i> Missões da Semana</h3>
+        <div id="gamification-missions-grid" class="grid-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Badges e Conquistas -->
+      <div class="glass-panel" style="padding: 2rem;">
+        <h3 style="margin-bottom: 1.5rem;"><i class="fa-solid fa-medal" style="color: #4ADE80;"></i> Catálogo de Conquistas Desbloqueáveis</h3>
+        <div id="gamification-badges-grid" class="grid-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 8: PERFIL DO USUÁRIO & LIMITAÇÕES
+       ========================================================================== -->
+  <section id="profile-section" class="app-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Seu Perfil <span class="text-green-gradient">Fisiológico</span></h2>
+        <p>Atualize seus dados corporais, nível, divisão preferida e regiões de sensibilidade física.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 3rem;">
+        <!-- Dados Biológicos -->
+        <div class="glass-panel" style="padding: 2rem;">
+          <h3><i class="fa-solid fa-user-pen" style="color: #4ADE80;"></i> Dados Corporais & Objetivo</h3>
+          <form style="margin-top: 1.5rem;" onsubmit="handleUpdateProfileForm(event)">
+            <div class="form-group">
+              <label class="form-label">Nome Completo</label>
+              <input type="text" id="profile-name" class="form-control" required>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Idade</label>
+                <input type="number" id="profile-age" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sexo</label>
+                <select id="profile-gender" class="form-control">
+                  <option value="Masculino">Masculino</option>
+                  <option value="Feminino">Feminino</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Altura (cm)</label>
+                <input type="number" id="profile-height" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Peso Atual (kg)</label>
+                <input type="number" step="0.1" id="profile-weight" class="form-control" required>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Objetivo</label>
+                <select id="profile-goal" class="form-control">
+                  <option value="Hipertrofia">Hipertrofia</option>
+                  <option value="Força">Ganho de Força</option>
+                  <option value="Resistência">Resistência</option>
+                  <option value="Condicionamento">Condicionamento</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nível de Experiência</label>
+                <select id="profile-exp" class="form-control">
+                  <option value="Iniciante">Iniciante</option>
+                  <option value="Intermediário">Intermediário</option>
+                  <option value="Avançado">Avançado</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Salvar Atualização de Perfil</button>
+          </form>
+        </div>
+
+        <!-- Limitações Articulares e Assinatura -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <!-- Status da Assinatura -->
+          <div class="glass-panel" style="padding: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <h4 style="margin: 0;">Plano Atual</h4>
+              <span class="badge badge-green" id="profile-plan-name">Pro Elite (Demonstração)</span>
+            </div>
+            <p style="color: #9CA3AF; font-size: 0.85rem; margin: 0;">Status: Ativo em Modo Demonstração • Sem cobranças bancárias reais.</p>
+          </div>
+
+          <!-- Limitações e Lesões -->
+          <div class="glass-panel" style="padding: 2rem;">
+            <h3><i class="fa-solid fa-shield-halved" style="color: #4ADE80;"></i> Limitações Articulares / Lesões</h3>
+            <p style="color: #9CA3AF; font-size: 0.85rem; margin: 0.5rem 0 1.25rem 0;">Marque as regiões acometidas para filtragem de segurança no algoritmo.</p>
+            <div id="profile-injuries-checkboxes" class="injury-grid-selector" style="margin-bottom: 1.5rem;">
+              <!-- Populated by JS -->
+            </div>
+            <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="handleSaveProfileInjuries()">
+              Salvar Limitações & Reajustar Ficha
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 9: PAINEL ADMINISTRATIVO
+       ========================================================================== -->
+  <section id="admin-section" class="app-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Painel <span class="text-green-gradient">Administrativo</span></h2>
+        <p>Visão de métricas operacionais, gerenciamento de usuários e catálogo.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 2.5rem;">
+        <div class="glass-card" style="padding: 1.5rem;">
+          <div style="font-size: 0.8rem; color: #9CA3AF;">TOTAL DE USUÁRIOS</div>
+          <div id="admin-stat-users" style="font-size: 1.8rem; font-weight: 700; color: #FFFFFF; margin-top: 0.35rem;">0</div>
+        </div>
+        <div class="glass-card" style="padding: 1.5rem;">
+          <div style="font-size: 0.8rem; color: #9CA3AF;">TREINOS ATIVOS HOJE</div>
+          <div id="admin-stat-active" style="font-size: 1.8rem; font-weight: 700; color: #4ADE80; margin-top: 0.35rem;">0</div>
+        </div>
+        <div class="glass-card" style="padding: 1.5rem;">
+          <div style="font-size: 0.8rem; color: #9CA3AF;">RECEITA ESTIMADA</div>
+          <div id="admin-stat-revenue" style="font-size: 1.8rem; font-weight: 700; color: #FFFFFF; margin-top: 0.35rem;">R$ 0</div>
+        </div>
+      </div>
+
+      <div class="glass-panel" style="padding: 2rem;">
+        <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+          <button class="btn btn-primary btn-sm admin-tab-btn active" onclick="switchAdminTab('users')">Usuários Cadastrados</button>
+          <button class="btn btn-secondary btn-sm admin-tab-btn" onclick="switchAdminTab('exercises')">Catálogo de Exercícios</button>
+        </div>
+
+        <div id="admin-tab-users" class="admin-tab-content active">
+          <div class="table-responsive">
+            <table class="set-table" style="width: 100%;">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>E-mail</th>
+                  <th>Plano</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-tab-exercises" class="admin-tab-content">
+          <div class="table-responsive">
+            <table class="set-table" style="width: 100%;">
+              <thead>
+                <tr>
+                  <th>Exercício</th>
+                  <th>Categoria</th>
+                  <th>Equipamento</th>
+                  <th>Nível</th>
+                </tr>
+              </thead>
+              <tbody id="admin-exercises-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       AI FLOATING CHAT WIDGET
+       ========================================================================== -->
+  <div class="ai-chat-drawer">
+    <button class="ai-toggle-btn" onclick="toggleAIChatWindow()" title="Abrir Assistente Fitness">
+      <i class="fa-solid fa-robot"></i>
+    </button>
+
+    <div id="ai-chat-window" class="ai-chat-window glass-panel">
+      <div class="ai-chat-header">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <i class="fa-solid fa-robot" style="color: #4ADE80;"></i>
+          <span style="font-weight: 700;">Assistente Fitness UniFit</span>
+        </div>
+        <button style="background: none; border: none; color: #9CA3AF; cursor: pointer;" onclick="toggleAIChatWindow()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="ai-chat-messages-container" class="ai-chat-messages">
+        <div class="chat-bubble chat-bubble-ai">
+          Olá! Sou o <strong>Assistente Fitness do UniFit</strong>, fundamentado nas diretrizes científicas do treinamento de força. Como posso ajudar com seu treino ou execução hoje?
+        </div>
+      </div>
+
+      <div style="padding: 0.5rem 0.75rem; background: rgba(15,23,42,0.7); display: flex; gap: 0.4rem; overflow-x: auto;">
+        <button class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 0.2rem 0.5rem; white-space: nowrap;" onclick="sendQuickAIQuery('Como melhorar o supino?')">Supino</button>
+        <button class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 0.2rem 0.5rem; white-space: nowrap;" onclick="sendQuickAIQuery('Como escolher a melhor divisão de treino?')">Divisões</button>
+        <button class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 0.2rem 0.5rem; white-space: nowrap;" onclick="sendQuickAIQuery('Qual o tempo ideal de descanso entre séries?')">Descanso</button>
+        <button class="btn btn-secondary btn-sm" style="font-size: 0.72rem; padding: 0.2rem 0.5rem; white-space: nowrap;" onclick="sendQuickAIQuery('Qual quantidade de proteína consumir?')">Nutrição</button>
+      </div>
+
+      <div class="ai-chat-input-area">
+        <input type="text" id="ai-chat-input" class="form-control" placeholder="Tire sua dúvida de treino..." onkeydown="if(event.key==='Enter') sendAIChatMessage()">
+        <button class="btn btn-primary" onclick="sendAIChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 1: AUTHENTICATION (LOGIN / REGISTRO)
+       ========================================================================== -->
+  <div id="auth-modal" class="modal-overlay">
+    <div class="modal-container glass-panel">
+      <button class="modal-close-btn" onclick="closeModal('auth-modal')">&times;</button>
+      <h2 style="margin-bottom: 1.5rem;">Acesse sua Conta <span class="text-green-gradient">UniFit</span></h2>
+      <form onsubmit="handleAuthSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">E-mail</label>
+          <input type="email" id="auth-email" class="form-control" value="carlos@unifit.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Senha</label>
+          <input type="password" id="auth-password" class="form-control" value="123456" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Entrar na Plataforma</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 2: ONBOARDING WIZARD COMPLETO (8 PASSOS GUIADOS)
+       ========================================================================== -->
+  <div id="onboarding-modal" class="modal-overlay">
+    <div class="modal-container glass-panel">
+      <button class="modal-close-btn" onclick="closeModal('onboarding-modal')">&times;</button>
+
+      <!-- Step 1: Dados Biológicos -->
+      <div id="ob-step-1" class="ob-step">
+        <span class="badge badge-green" style="margin-bottom: 1rem;">Passo 1 de 8</span>
+        <h2 style="margin-bottom: 1.5rem;">Dados Biológicos Básicos</h2>
+        <div class="form-group">
+          <label class="form-label">Seu Nome Completo</label>
+          <input type="text" id="ob-name" class="form-control" value="Carlos Eduardo" placeholder="ex: Carlos Mendes">
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Idade</label>
+            <input type="number" id="ob-age" class="form-control" value="26">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sexo</label>
+            <select id="ob-gender" class="form-control">
+              <option value="Masculino">Masculino</option>
+              <option value="Feminino">Feminino</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Altura (cm)</label>
+            <input type="number" id="ob-height" class="form-control" value="178">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Peso Atual (kg)</label>
+            <input type="number" id="ob-weight" class="form-control" value="76.5">
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="nextStep(1)">
+          Próximo Passo <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- Step 2: Nível & Objetivo -->
+      <div id="ob-step-2" class="ob-step" style="display: none;">
+        <span class="badge badge-green" style="margin-bottom: 1rem;">Passo 2 de 8</span>
+        <h2 style="margin-bottom: 1rem;">Nível & Objetivo Principal</h2>
+
+        <label class="form-label">Qual é a sua experiência com musculação?</label>
+        <div class="options-grid" style="margin-bottom: 1.5rem;">
+          <div class="option-card-btn" onclick="selectOption(this, 'experience', 'Iniciante')">
+            Iniciante<br /><span style="font-size:0.75rem; font-weight:400; color:#9CA3AF;">Até 6 meses</span>
+          </div>
+          <div class="option-card-btn selected" onclick="selectOption(this, 'experience', 'Intermediário')">
+            Intermediário<br /><span style="font-size:0.75rem; font-weight:400; color:#9CA3AF;">6 meses a 2 anos</span>
+          </div>
+          <div class="option-card-btn" onclick="selectOption(this, 'experience', 'Avançado')">
+            Avançado<br /><span style="font-size:0.75rem; font-weight:400; color:#9CA3AF;">Mais de 2 anos</span>
+          </div>
+        </div>
+
+        <label class="form-label">Qual o seu objetivo principal?</label>
+        <div class="options-grid" style="margin-bottom: 1.5rem;">
+          <div class="option-card-btn selected" onclick="selectOption(this, 'goal', 'Hipertrofia')">💪 Hipertrofia</div>
+          <div class="option-card-btn" onclick="selectOption(this, 'goal', 'Força')">🏋️ Força Máxima</div>
+          <div class="option-card-btn" onclick="selectOption(this, 'goal', 'Resistência')">🏃 Resistência</div>
+          <div class="option-card-btn" onclick="selectOption(this, 'goal', 'Condicionamento')">⚡ Condicionamento</div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button class="btn btn-secondary" style="flex: 1;" onclick="prevStep(2)">Voltar</button>
+          <button class="btn btn-primary" style="flex: 1;" onclick="nextStep(2)">Próximo Passo</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Escolha da Divisão de Treino -->
+      <div id="ob-step-3" class="ob-step" style="display: none;">
+        <span class="badge badge-green" style="margin-bottom: 1rem;">Passo 3 de 8</span>
+        <h2 style="margin-bottom: 0.5rem;">Escolha da Divisão de Treino</h2>
+        <p style="color: #9CA3AF; font-size: 0.9rem; margin-bottom: 1.25rem;">Selecione como suas sessões serão organizadas durante a semana:</p>
+
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem;">
+          <div class="selector-card selected" onclick="selectOnboardingDivision(this, 'upper_lower')">
+            <h4>UPPER / LOWER (Superiores / Inferiores)</h4>
+            <p>Alterna sessões de membros superiores e inferiores. Excelente equilíbrio de estímulo e recuperação de 48h a 72h.</p>
+          </div>
+          <div class="selector-card" onclick="selectOnboardingDivision(this, 'full_body')">
+            <h4>FULL BODY (Corpo Inteiro)</h4>
+            <p>Trabalha os principais grupos musculares em cada sessão. Indicado para 2 ou 3 treinos por semana.</p>
+          </div>
+          <div class="selector-card" onclick="selectOnboardingDivision(this, 'ppl_upper_lower')">
+            <h4>PPL + UPPER / LOWER (5 Sessões)</h4>
+            <p>Push (empurrar), Pull (puxar), Legs (pernas), seguido por Upper e Lower. Proposta moderna para 5 dias.</p>
+          </div>
+          <div class="selector-card" onclick="selectOnboardingDivision(this, 'abc')">
+            <h4>ABC (3 Sessões Distintas)</h4>
+            <p>Organiza o treinamento em três sessões complementares (ex: Peito/Ombro/Tríceps, Costas/Bíceps e Pernas).</p>
+          </div>
+          <div class="selector-card" onclick="selectOnboardingDivision(this, 'ab')">
+            <h4>AB (2 Sessões Alternadas)</h4>
+            <p>Permite alternar duas sessões diferentes (A e B) com distribuição muscular ágil e balanceada.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button class="btn btn-secondary" style="flex: 1;" onclick="prevStep(3)">Voltar</button>
+          <button class="btn btn-primary" style="flex: 1;" onclick="nextStep(3)">Próximo Passo</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Escolha do Volume de Treino -->
+      <div id="ob-step-4" class="ob-step" style="display: none;">
+        <span class="badge badge-green" style="margin-bottom: 1rem;">Passo 4 de 8</span>
+        <h2 style="margin-bottom: 0.5rem;">Escolha do Volume de Treino</h2>
+        <p style="color: #9CA3AF; font-size: 0.9rem; margin-bottom: 1.25rem;">O volume influenciará efetivamente a quantidade de séries sugeridas na sua ficha:</p>
+
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem;">
+          <div class="selector-card" onclick="selectOnboardingVolume(this, 'baixo')">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <h4>Volume Baixo</h4>
+              <span class="badge badge-gray">2 a 3 séries</span>
+            </div>
+            <p>Menor quantidade de séries por grupo muscular. Proposta mais enxuta, ideal para quem possui pouco tempo ou está começando.</p>
+          </div>
+          <div class="selector-card selected" onclick="selectOnboardingVolume(this, 'medio')">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <h4>Volume Médio (Recomendado)</h4>
+              <span class="badge badge-green">3 a 4 séries</span>
+            </div>
+            <p>Quantidade moderada de séries. Busca equilibrar o estímulo hipertrófico e a capacidade individual de recuperação.</p>
+          </div>
+          <div class="selector-card" onclick="selectOnboardingVolume(this, 'alto')">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <h4>Volume Alto</h4>
+              <span class="badge badge-gray">4 a 5 séries</span>
+            </div>
+            <p>Maior quantidade de séries. Exige atenção especial à recuperação, sono e nutrição. (Não é automaticamente melhor para todos).</p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button class="btn btn-secondary" style="flex: 1;" onclick="prevStep(4)">Voltar</button>
+          <button class="btn btn-primary" style="flex: 1;" onclick="nextStep(4)">Próximo Passo</button>
+        </div>
+      </div>
+
+      <!-- Step 5: Frequência & Tempo Disponível -->
+      <div id="ob-step-5" class="ob-step" style="display: none;">
+        <span class="badge badge-green" style="margin-bottom: 1rem;">Passo 5 de 8</span>
+        <h2 style="margin-bottom: 1rem;">Frequência & Tempo Disponível</h2>
+
+        <label class="form-label">Quantos dias por semana você vai treinar?</label>
+        <div class="options-grid" style="margin-bottom: 1.5rem;">
+          <div class="option-card-btn" onclick="selectOption(this, 'daysPerWeek', 2)">2 Dias</div>
+          <div class="option-card-btn" onclick="selectOption(this, 'daysPerWeek', 3)">3 Dias</div>
+          <div class="option-card-btn selected" onclick="selectOption(this, 'daysPerWeek', 4)">4 Dias</div>
+          <div class="option-card-btn" onclick="selectOption(this, 'daysPerWeek', 5)">5 Dias</div>
+          <div class="option-card-btn" onclick="selectOption(this, 'daysPerWeek', 6)">6 Dias</div>
+        </div>
+
+        <label class="form-label">Tempo disponível por sessão de treino:</label>
+        <div class="options-grid" style="margin-bottom: 1.5rem;">
+          <div class="option-card-btn" onclick="selectOption(this, 'timePerWorkout', 30)">30 Min</div>
+          <div class="option-card-btn" onclick="selectOption(this, 'timePerWorkout', 45)">45 Min</div>
+          <div class="option-card-btn selected" onclick="selectOption(this, 'timePerWorkout', 60)">60 Min</div>
+          <div class="option-card-btn" onclick="selectOption(this, 'timePerWorkout', 90)">90 Min</div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button class="btn btn-secondary" style="flex: 1;" onclick="prevStep(5)">Voltar</button>
+          <button class="btn btn-primary" style="flex: 1;" onclick="nextStep(5)">Próximo Passo</button>
+        </div>
+      </div>
+
+      <!-- Step 6: Local & Equipamentos -->
+      <div id="ob-step-6" class="ob-step" style="display: none;">
+        <span class="badge badge-green" style="margin-bottom: 1rem;">Passo 6 de 8</span>
+        <h2 style="margin-bottom: 1rem;">Local & Equipamentos</h2>
+
+        <label class="form-label">Onde você vai realizar os treinos?</label>
+        <div class="options-grid" style="margin-bottom: 1.5rem;">
+          <div class="option-card-btn selected" onclick="selectOption(this, 'location', 'Academia')">🏋️ Academia Completa</div>
+          <div class="option-card-btn" onclick="selectOption(this, 'location', 'Casa')">🏠 Em Casa (Halteres / Peso Corporal)</div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button class="btn btn-secondary" style="flex: 1;" onclick="prevStep(6)">Voltar</button>
+          <button class="btn btn-primary" style="flex: 1;" onclick="nextStep(6)">Próximo Passo</button>
+        </div>
+      </div>
+
+      <!-- Step 7: Grupos Musculares Prioritários -->
+      <div id="ob-step-7" class="ob-step" style="display: none;">
+        <span class="badge badge-green" style="margin-bottom: 1rem;">Passo 7 de 8</span>
+        <h2 style="margin-bottom: 0.5rem;">Grupos Musculares Prioritários</h2>
+        <p style="color: #9CA3AF; font-size: 0.9rem; margin-bottom: 1.25rem;">Deseja dar ênfase a algum grupo muscular específico? (Opcional):</p>
+
+        <div id="ob-priorities-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem;">
+          <label class="option-card-btn" onclick="toggleMusclePriority(this, 'Peito')">Peitoral</label>
+          <label class="option-card-btn" onclick="toggleMusclePriority(this, 'Costas')">Costas</label>
+          <label class="option-card-btn" onclick="toggleMusclePriority(this, 'Pernas')">Quadríceps</label>
+          <label class="option-card-btn" onclick="toggleMusclePriority(this, 'Glúteos')">Glúteos</label>
+          <label class="option-card-btn" onclick="toggleMusclePriority(this, 'Posterior')">Posterior</label>
+          <label class="option-card-btn" onclick="toggleMusclePriority(this, 'Ombros')">Ombros</label>
+          <label class="option-card-btn" onclick="toggleMusclePriority(this, 'Bíceps')">Bíceps</label>
+          <label class="option-card-btn" onclick="toggleMusclePriority(this, 'Tríceps')">Tríceps</label>
+          <label class="option-card-btn" onclick="toggleMusclePriority(this, 'Abdômen')">Abdômen</label>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button class="btn btn-secondary" style="flex: 1;" onclick="prevStep(7)">Voltar</button>
+          <button class="btn btn-primary" style="flex: 1;" onclick="nextStep(7)">Próximo Passo</button>
+        </div>
+      </div>
+
+      <!-- Step 8: Múltiplas Limitações ou Lesões -->
+      <div id="ob-step-8" class="ob-step" style="display: none;">
+        <span class="badge badge-green" style="margin-bottom: 1rem;">Passo 8 de 8</span>
+        <h2 style="margin-bottom: 0.5rem;">Múltiplas Limitações ou Lesões</h2>
+        <p style="color: #9CA3AF; font-size: 0.9rem; margin-bottom: 1.5rem;">Selecione todas as regiões acometidas. O algoritmo filtrará exercícios incompatíveis e protegerá sua integridade física.</p>
+
+        <div id="ob-injuries-grid" class="injury-grid-selector" style="margin-bottom: 1.5rem;">
+          <!-- Populated by JS -->
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button class="btn btn-secondary" style="flex: 1;" onclick="prevStep(8)">Voltar</button>
+          <button class="btn btn-primary btn-lg" style="flex: 2;" onclick="submitOnboarding()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Gerar Ficha Inteligente
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 3: EXERCISE DETAIL MODAL
+       ========================================================================== -->
+  <div id="exercise-detail-modal" class="modal-overlay">
+    <div class="modal-container glass-panel">
+      <button class="modal-close-btn" onclick="closeModal('exercise-detail-modal')">&times;</button>
+
+      <span class="badge badge-green" id="ex-modal-category" style="margin-bottom: 0.5rem;">PEITO</span>
+      <h2 id="ex-modal-title" style="margin-bottom: 1.25rem;">Supino Reto com Barra</h2>
+
+      <div id="ex-modal-visual"
+        style="height: 180px; background: rgba(15,23,42,0.8); border-radius: 12px; display:flex; align-items:center; justify-content:center; margin-bottom: 1.5rem; border: 1px solid var(--border-color);">
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <h4 style="color: #4ADE80; margin-bottom: 0.5rem;"><i class="fa-solid fa-list-check"></i> Como Executar:</h4>
+        <ol id="ex-modal-instructions" style="color: #9CA3AF; padding-left: 1.25rem; font-size: 0.9rem; line-height: 1.6;"></ol>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <h4 style="color: #4ADE80; margin-bottom: 0.35rem;"><i class="fa-solid fa-lungs"></i> Respiração:</h4>
+        <p id="ex-modal-breathing" style="color: #9CA3AF; font-size: 0.9rem;"></p>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <h4 style="color: #EF4444; margin-bottom: 0.35rem;"><i class="fa-solid fa-triangle-exclamation"></i> Erros Comuns:</h4>
+        <ul id="ex-modal-mistakes" style="color: #9CA3AF; padding-left: 1.25rem; font-size: 0.9rem; line-height: 1.6;"></ul>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <h4 style="color: #4ADE80; margin-bottom: 0.35rem;"><i class="fa-solid fa-arrows-rotate"></i> Alternativas Sugeridas:</h4>
+        <div id="ex-modal-alternatives-list" style="display: flex; gap: 0.5rem; flex-wrap: wrap;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL: SUBSTITUIÇÃO INTELIGENTE DE EXERCÍCIO (SWAP MODAL)
+       ========================================================================== -->
+  <div id="exercise-swap-modal" class="modal-overlay">
+    <div class="modal-container glass-panel">
+      <button class="modal-close-btn" onclick="closeModal('exercise-swap-modal')">&times;</button>
+      <span class="badge badge-green" style="margin-bottom: 0.5rem;">BIOMECÂNICA INTELIGENTE</span>
+      <h2 style="margin-bottom: 0.5rem;">Substituir Exercício</h2>
+      <p style="color: #9CA3AF; font-size: 0.9rem; margin-bottom: 1.5rem;">
+        Substituindo: <strong id="swap-original-name" style="color: #FFFFFF;">-</strong>
+      </p>
+
+      <div id="swap-candidates-list" style="max-height: 400px; overflow-y: auto;">
+        <!-- Populated by JS with reasons and match scores -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL: ADICIONAR EXERCÍCIO AO MONTADOR DE TREINOS
+       ========================================================================== -->
+  <div id="add-exercise-modal" class="modal-overlay">
+    <div class="modal-container glass-panel">
+      <button class="modal-close-btn" onclick="closeModal('add-exercise-modal')">&times;</button>
+      <h2 style="margin-bottom: 1rem;">Adicionar Exercício à Ficha</h2>
+
+      <div class="form-group">
+        <input type="text" id="add-ex-search-input" class="form-control" placeholder="Buscar exercício por nome..." oninput="handleFilterAddExerciseModal()">
+      </div>
+
+      <div id="add-ex-list-container" style="max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem;">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL: RESUMO AO FINALIZAR SESSÃO DE TREINO
+       ========================================================================== -->
+  <div id="workout-summary-modal" class="modal-overlay">
+    <div class="modal-container glass-panel" style="text-align: center;">
+      <button class="modal-close-btn" onclick="closeModal('workout-summary-modal')">&times;</button>
+      <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎉</div>
+      <span class="badge badge-green" style="margin-bottom: 0.75rem;">TREINO CONCLUÍDO COM SUCESSO!</span>
+      <h2 id="summary-workout-title" style="margin-bottom: 0.5rem;">Treino A - Peito e Tríceps</h2>
+      <p id="summary-workout-comparison" style="color: #4ADE80; font-size: 0.95rem; font-weight: 600; margin-bottom: 1.5rem;"></p>
+
+      <div class="grid-4" style="gap: 0.75rem; margin-bottom: 1.5rem;">
+        <div style="background: rgba(15,23,42,0.8); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-color);">
+          <div style="font-size: 0.75rem; color: #9CA3AF;">DURAÇÃO</div>
+          <div id="summary-duration" style="font-size: 1.25rem; font-weight: 700; color: #FFFFFF;">0 min</div>
+        </div>
+        <div style="background: rgba(15,23,42,0.8); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-color);">
+          <div style="font-size: 0.75rem; color: #9CA3AF;">SÉRIES</div>
+          <div id="summary-sets" style="font-size: 1.25rem; font-weight: 700; color: #FFFFFF;">0 / 0</div>
+        </div>
+        <div style="background: rgba(15,23,42,0.8); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-color);">
+          <div style="font-size: 0.75rem; color: #9CA3AF;">VOLUME TOTAL</div>
+          <div id="summary-tonnage" style="font-size: 1.25rem; font-weight: 700; color: #4ADE80;">0 kg</div>
+        </div>
+        <div style="background: rgba(15,23,42,0.8); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-color);">
+          <div style="font-size: 0.75rem; color: #9CA3AF;">XP GANHO</div>
+          <div id="summary-xp" style="font-size: 1.25rem; font-weight: 700; color: #FBBF24;">+0 XP</div>
+        </div>
+      </div>
+
+      <div id="summary-prs-box" style="display: none; background: rgba(251, 191, 36, 0.1); border: 1px solid #FBBF24; padding: 1rem; border-radius: 10px; margin-bottom: 1.5rem; text-align: left;">
+        <h4 style="color: #FBBF24; margin: 0 0 0.5rem 0;"><i class="fa-solid fa-trophy"></i> Novos Recordes Pessoais Batidos Hoje!</h4>
+        <div id="summary-prs-list" style="font-size: 0.9rem; color: #FFFFFF;"></div>
+      </div>
+
+      <button class="btn btn-primary btn-lg" style="width: 100%;" onclick="closeModal('workout-summary-modal'); showSection('dashboard-section');">
+        Ir para o Dashboard
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 4: CHECKOUT DE ASSINATURA (MODO DEMONSTRAÇÃO TRANSPARENTE)
+       ========================================================================== -->
+  <div id="checkout-modal" class="modal-overlay">
+    <div class="modal-container glass-panel">
+      <button class="modal-close-btn" onclick="closeModal('checkout-modal')">&times;</button>
+
+      <span class="badge badge-green" style="margin-bottom: 0.5rem;">ASSINATURA • MODO DEMONSTRAÇÃO</span>
+      <h2 style="margin-bottom: 0.5rem;">Assinatura <span class="text-green-gradient">UniFit</span></h2>
+      <p style="color: #9CA3AF; font-size: 0.85rem; margin-bottom: 1.5rem;">
+        Ambiente de Testes / Sandbox. Nenhuma cobrança financeira real será realizada.
+      </p>
+
+      <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+        <button id="btn-pay-pix" class="btn btn-primary" style="flex: 1;" onclick="selectPaymentMethod('Pix')"><i
+            class="fa-solid fa-qrcode"></i> Simular via Pix</button>
+        <button id="btn-pay-card" class="btn btn-secondary" style="flex: 1;" onclick="selectPaymentMethod('Card')"><i
+            class="fa-solid fa-credit-card"></i> Simular via Cartão</button>
+      </div>
+
+      <!-- Tela PIX -->
+      <div id="checkout-pix-container">
+        <p style="color: #9CA3AF; font-size: 0.9rem; margin-bottom: 1rem;">Escaneie o QR Code de teste abaixo ou copie o código Pix de simulação.</p>
+        <div style="text-align: center; margin-bottom: 1rem;">
+          <img id="checkout-pix-qr" src="" alt="QR Code Pix"
+            style="border-radius: 12px; border: 2px solid var(--neon-green); width: 180px; height: 180px;">
+        </div>
+        <div class="pix-code-box" id="checkout-pix-code">
+          00020126580014br.gov.bcb.pix...
+        </div>
+        <button class="btn btn-secondary" style="width: 100%; margin-bottom: 1rem;" onclick="copyPixCodeToClipboard()">
+          <i class="fa-solid fa-copy"></i> Copiar Código Pix Demo
+        </button>
+        <button class="btn btn-primary btn-lg" style="width: 100%;" onclick="confirmPaymentCheckout()">
+          <i class="fa-solid fa-check"></i> Confirmar Ativação Demo
+        </button>
+      </div>
+
+      <!-- Tela CARTÃO -->
+      <div id="checkout-card-container" style="display: none;">
+        <form onsubmit="event.preventDefault(); confirmPaymentCheckout('Cartão');">
+          <div class="form-group">
+            <label class="form-label">Nome Impresso no Cartão</label>
+            <input type="text" class="form-control" placeholder="ex: CARLOS E SILVA" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Número do Cartão Simulado</label>
+            <input type="text" class="form-control" placeholder="4111 2222 3333 4444" required>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Validade</label>
+              <input type="text" class="form-control" placeholder="12/28" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">CVV</label>
+              <input type="text" class="form-control" placeholder="123" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 1rem;">
+            <i class="fa-solid fa-lock"></i> Confirmar Ativação Demo
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVEGAÇÃO MOBILE INFERIOR FIXA (BOTTOM NAV BAR) -->
+  <nav class="mobile-bottom-nav">
+    <a href="#" class="mobile-nav-item active" onclick="showSection('dashboard-section'); return false;">
+      <i class="fa-solid fa-house"></i>
+      <span>Início</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="showSection('workout-builder-section'); return false;">
+      <i class="fa-solid fa-dumbbell"></i>
+      <span>Treino</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="showSection('exercise-bank-section'); return false;">
+      <i class="fa-solid fa-book-open"></i>
+      <span>Exercícios</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="showSection('evolution-section'); return false;">
+      <i class="fa-solid fa-chart-line"></i>
+      <span>Evolução</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="showSection('progress-section'); return false;">
+      <i class="fa-solid fa-trophy"></i>
+      <span>Progresso</span>
+    </a>
+    <a href="#" class="mobile-nav-item" onclick="showSection('profile-section'); return false;">
+      <i class="fa-solid fa-user"></i>
+      <span>Perfil</span>
+    </a>
+  </nav>
+
+  <!-- UniFit Services & Utils -->
+  <script src="js/utils/formatters.js"></script>
+  <script src="js/utils/validators.js"></script>
+  <script src="js/services/storage-service.js"></script>
+  <script src="js/services/api-service.js"></script>
+  <script src="js/services/exercise-service.js"></script>
+  <script src="js/services/auth-service.js"></script>
+  <script src="js/services/privacy-service.js"></script>
+
+  <!-- UniFit Modules -->
+  <script src="js/exercises-db.js"></script>
+  <script src="js/algorithm.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/workout-session.js"></script>
+  <script src="js/workout-builder.js"></script>
+  <script src="js/subscription.js"></script>
+  <script src="js/evolution.js"></script>
+  <script src="js/ai-assistant.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Leaflet Geolocation Search Script -->
+  <script>
+    const mapInstances = {};
+    const mapMarkers = {};
+    const DEFAULT_LAT = -23.952634;
+    const DEFAULT_LNG = -46.340421;
+    const DEFAULT_TITLE = "Unidade Primo Ferreira";
+
+    function initLeafletMap(containerId) {
+      if (typeof L === 'undefined') return null;
+
+      const container = document.getElementById(containerId);
+      if (!container) return null;
+
+      if (mapInstances[containerId]) {
+        try {
+          mapInstances[containerId].invalidateSize();
+          return mapInstances[containerId];
+        } catch (e) {
+          console.warn("Erro ao invalidar tamanho do mapa:", e);
+        }
+      }
+
+      container.innerHTML = "";
+
+      const map = L.map(containerId, {
+        center: [DEFAULT_LAT, DEFAULT_LNG],
+        zoom: 16,
+        scrollWheelZoom: false
+      });
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+      }).addTo(map);
+
+      const customIcon = L.divIcon({
+        className: 'unifit-leaflet-marker',
+        html: `<div style="background-color: #22c55e; width: 28px; height: 28px; border-radius: 50%; border: 3px solid #0b0f19; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px rgba(34, 197, 94, 0.8);"><i class="fa-solid fa-dumbbell" style="color: #000; font-size: 14px;"></i></div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+
+      const marker = L.marker([DEFAULT_LAT, DEFAULT_LNG], { icon: customIcon }).addTo(map);
+      marker.bindPopup(`<strong>${DEFAULT_TITLE}</strong><br>UniFit Brasil Matrix`).openPopup();
+
+      mapInstances[containerId] = map;
+      mapMarkers[containerId] = marker;
+
+      setTimeout(() => {
+        map.invalidateSize();
+      }, 250);
+
+      return map;
+    }
+
+    function initAllVisibleMaps() {
+      if (typeof L === 'undefined') return;
+      Object.keys(mapInstances).forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.offsetParent !== null) {
+          mapInstances[id].invalidateSize();
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>
