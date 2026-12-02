@@ -1,0 +1,566 @@
+/* ==========================================================================
+   UNIFIT - DEDICATED LOGIN & AUTHENTICATION STYLESHEET
+   Isolado e protegido para não impactar ou vazar estilos em outras páginas.
+   ========================================================================== */
+
+:root {
+  --login-bg: #0b0f19;
+  --login-card-bg: rgba(18, 24, 38, 0.85);
+  --login-input-bg: rgba(30, 41, 59, 0.65);
+  --login-border: rgba(255, 255, 255, 0.08);
+  --login-border-focus: rgba(34, 197, 94, 0.6);
+  --login-primary: #22c55e;
+  --login-primary-dark: #16a34a;
+  --login-primary-glow: rgba(34, 197, 94, 0.35);
+  --login-text: #ffffff;
+  --login-text-muted: #9ca3af;
+  --login-text-sub: #6b7280;
+  --login-error: #ef4444;
+  --login-error-bg: rgba(239, 68, 68, 0.12);
+  --login-error-border: rgba(239, 68, 68, 0.35);
+  --login-success: #10b981;
+  --login-success-bg: rgba(16, 185, 129, 0.12);
+  --login-success-border: rgba(16, 185, 129, 0.35);
+  --login-radius-sm: 8px;
+  --login-radius-md: 14px;
+  --login-radius-lg: 20px;
+}
+
+body.unifit-auth-body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--login-bg);
+  background-image: 
+    radial-gradient(circle at 50% 15%, rgba(34, 197, 94, 0.15), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.08), transparent 40%),
+    radial-gradient(circle at 15% 75%, rgba(59, 130, 246, 0.05), transparent 40%);
+  background-attachment: fixed;
+  font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--login-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Header superior simples com logo */
+.unifit-auth-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+.unifit-auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.unifit-auth-logo img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--login-primary);
+  object-fit: cover;
+}
+
+.unifit-auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--login-text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: var(--login-radius-sm);
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid var(--login-border);
+  transition: all 0.2s ease;
+}
+
+.unifit-auth-back-link:hover {
+  color: #ffffff;
+  border-color: var(--login-primary);
+  background: rgba(34, 197, 94, 0.1);
+  transform: translateX(-3px);
+}
+
+/* Card central de login */
+.unifit-auth-wrapper {
+  width: 100%;
+  max-width: 460px;
+  padding: 1.25rem;
+  margin: 5rem auto 2rem auto;
+  box-sizing: border-box;
+  z-index: 5;
+}
+
+.unifit-auth-card {
+  background: var(--login-card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--login-border);
+  border-radius: var(--login-radius-lg);
+  padding: 2.5rem 2.25rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(34, 197, 94, 0.1);
+  position: relative;
+  overflow: hidden;
+  animation: authCardFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.unifit-auth-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--login-primary), transparent);
+}
+
+@keyframes authCardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cabeçalho do Card */
+.unifit-auth-card-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.unifit-auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: var(--login-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 1rem;
+}
+
+.unifit-auth-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: -0.5px;
+}
+
+.highlight-neon {
+  color: #4ade80;
+  text-shadow: 0 0 15px rgba(74, 222, 128, 0.4);
+}
+
+.unifit-auth-subtitle {
+  font-size: 0.92rem;
+  color: var(--login-text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Alertas de Erro e Sucesso */
+.unifit-auth-alert {
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--login-radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  animation: authAlertSlideDown 0.3s ease;
+}
+
+@keyframes authAlertSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.unifit-auth-alert.alert-error {
+  display: flex;
+  background: var(--login-error-bg);
+  border: 1px solid var(--login-error-border);
+  color: #fca5a5;
+}
+
+.unifit-auth-alert.alert-success {
+  display: flex;
+  background: var(--login-success-bg);
+  border: 1px solid var(--login-success-border);
+  color: #6ee7b7;
+}
+
+/* Formulário e Grupos de Input */
+.unifit-form-group {
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.unifit-form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  margin-bottom: 0.5rem;
+}
+
+.unifit-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.unifit-input-icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--login-text-sub);
+  font-size: 1rem;
+  pointer-events: none;
+  transition: color 0.2s;
+}
+
+.unifit-form-input {
+  width: 100%;
+  padding: 0.85rem 1rem 0.85rem 2.75rem;
+  background: var(--login-input-bg);
+  border: 1px solid var(--login-border);
+  border-radius: var(--login-radius-md);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.unifit-form-input:focus {
+  border-color: var(--login-primary);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.unifit-form-input:focus + .unifit-input-icon,
+.unifit-form-input:focus ~ .unifit-input-icon {
+  color: var(--login-primary);
+}
+
+.unifit-form-input.is-invalid {
+  border-color: var(--login-error);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.unifit-field-error {
+  display: none;
+  font-size: 0.78rem;
+  color: #f87171;
+  margin-top: 0.35rem;
+  padding-left: 0.25rem;
+}
+
+.unifit-field-error.active {
+  display: block;
+}
+
+/* Botão de Mostrar / Ocultar Senha */
+.unifit-btn-toggle-password {
+  position: absolute;
+  right: 0.85rem;
+  background: transparent;
+  border: none;
+  color: var(--login-text-sub);
+  cursor: pointer;
+  padding: 0.4rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, background 0.2s;
+}
+
+.unifit-btn-toggle-password:hover {
+  color: var(--login-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.unifit-btn-toggle-password:focus-visible {
+  outline: 2px solid var(--login-primary);
+}
+
+/* Linha de Opções: Lembrar-me e Esqueci Senha */
+.unifit-auth-options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1rem 0 1.5rem 0;
+  font-size: 0.85rem;
+}
+
+.unifit-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--login-text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.unifit-checkbox-label input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  border: 1px solid var(--login-border);
+  background: var(--login-input-bg);
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  transition: all 0.2s;
+}
+
+.unifit-checkbox-label input[type="checkbox"]:checked {
+  background: var(--login-primary);
+  border-color: var(--login-primary);
+}
+
+.unifit-checkbox-label input[type="checkbox"]:checked::before {
+  content: "✔";
+  color: #0b0f19;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.unifit-checkbox-label input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--login-primary);
+}
+
+.unifit-link-forgot {
+  color: var(--login-primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s, text-decoration 0.2s;
+}
+
+.unifit-link-forgot:hover {
+  color: #4ade80;
+  text-decoration: underline;
+}
+
+/* Botão Principal de Submit */
+.unifit-btn-submit {
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  background: linear-gradient(135deg, var(--login-primary), var(--login-primary-dark));
+  color: #ffffff;
+  border: none;
+  border-radius: var(--login-radius-md);
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  box-shadow: 0 4px 15px var(--login-primary-glow);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.unifit-btn-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5);
+  background: linear-gradient(135deg, #4ade80, #16a34a);
+}
+
+.unifit-btn-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.unifit-btn-submit:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.unifit-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: unifitSpin 0.7s linear infinite;
+}
+
+@keyframes unifitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.unifit-btn-submit.is-loading .unifit-spinner {
+  display: inline-block;
+}
+
+.unifit-btn-submit.is-loading .unifit-btn-icon {
+  display: none;
+}
+
+/* Divisor e Footer do Card */
+.unifit-auth-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1.75rem 0 1.25rem 0;
+  color: var(--login-text-sub);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.unifit-auth-divider::before,
+.unifit-auth-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--login-border);
+}
+
+.unifit-auth-divider:not(:empty)::before {
+  margin-right: 0.75em;
+}
+
+.unifit-auth-divider:not(:empty)::after {
+  margin-left: 0.75em;
+}
+
+.unifit-auth-footer {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--login-text-muted);
+}
+
+.unifit-auth-footer a {
+  color: var(--login-primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.unifit-auth-footer a:hover {
+  color: #4ade80;
+  text-decoration: underline;
+}
+
+/* Painel de Demonstração / Credenciais Rápidas */
+.unifit-demo-accounts {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: var(--login-radius-sm);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  font-size: 0.8rem;
+}
+
+.unifit-demo-accounts-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #cbd5e1;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.unifit-demo-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.unifit-btn-demo {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.unifit-btn-demo:hover {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: var(--login-primary);
+  color: #4ade80;
+}
+
+/* Painel de Recuperação de Senha (Toggle) */
+#recovery-form-container {
+  display: none;
+  animation: authCardFadeIn 0.3s ease;
+}
+
+/* Responsividade Mobile */
+@media (max-width: 640px) {
+  .unifit-auth-header {
+    padding: 1rem 1.25rem;
+  }
+  
+  .unifit-auth-wrapper {
+    margin-top: 4.5rem;
+    padding: 1rem;
+  }
+
+  .unifit-auth-card {
+    padding: 2rem 1.5rem;
+    border-radius: var(--login-radius-md);
+  }
+
+  .unifit-auth-title {
+    font-size: 1.45rem;
+  }
+
+  .unifit-auth-card input,
+  .unifit-auth-card select,
+  .unifit-auth-card button {
+    font-size: 16px;
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+}
