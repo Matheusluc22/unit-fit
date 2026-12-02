@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0F19">
+  <meta name="description" content="Crie sua conta UniFit gratuita. Treinos personalizados por fisiologia, controle de volume e evolução física.">
+  <title>Cadastre-se — UniFit | Plataforma Fitness Inteligente</title>
+
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Estilos Isolados da Página de Cadastro -->
+  <link rel="stylesheet" href="css/register.css">
+</head>
+
+<body class="unifit-register-body">
+
+  <!-- Header Superior -->
+  <header class="unifit-register-header">
+    <a href="index.html" class="unifit-register-logo" title="Voltar ao início">
+      <img src="logo.jpg" alt="UniFit Logo" onerror="this.style.display='none'">
+      <span>Uni<span class="highlight-neon">Fit</span></span>
+    </a>
+
+    <a href="index.html" class="unifit-register-back-link">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>Voltar ao Site</span>
+    </a>
+  </header>
+
+  <!-- Container Central -->
+  <main class="unifit-register-wrapper">
+    <div class="unifit-register-card">
+
+      <!-- CABEÇALHO DO CARD -->
+      <div class="unifit-register-card-header">
+        <span class="unifit-register-badge">
+          <i class="fa-solid fa-user-plus"></i> Novo Cadastro
+        </span>
+        <h1 class="unifit-register-title">Crie sua Conta <span class="highlight-neon">UniFit</span></h1>
+        <p class="unifit-register-subtitle">Monte seus treinos personalizados, acompanhe cargas e evolua com base na ciência biomecânica.</p>
+      </div>
+
+      <!-- ALERTA DE FEEDBACK (ERRO / SUCESSO) -->
+      <div id="registerAlert" class="unifit-register-alert" role="alert" aria-live="assertive">
+        <i id="registerAlertIcon" class="fa-solid fa-circle-exclamation"></i>
+        <span id="registerAlertMessage"></span>
+      </div>
+
+      <!-- ====================================================================
+           FORMULÁRIO PRINCIPAL DE CADASTRO
+           ==================================================================== -->
+      <form id="registerForm" novalidate autocomplete="on">
+
+        <!-- Campo Nome Completo -->
+        <div class="unifit-form-group">
+          <label for="regName" class="unifit-form-label">Nome Completo</label>
+          <div class="unifit-input-wrapper">
+            <i class="fa-solid fa-user unifit-input-icon"></i>
+            <input 
+              type="text" 
+              id="regName" 
+              name="name" 
+              class="unifit-form-input" 
+              placeholder="ex: Mariana Silva" 
+              required 
+              autocomplete="name"
+              aria-required="true"
+              aria-describedby="nameErrorMsg"
+            >
+          </div>
+          <div id="nameErrorMsg" class="unifit-field-error"></div>
+        </div>
+
+        <!-- Campo E-mail -->
+        <div class="unifit-form-group">
+          <label for="regEmail" class="unifit-form-label">E-mail</label>
+          <div class="unifit-input-wrapper">
+            <i class="fa-solid fa-envelope unifit-input-icon"></i>
+            <input 
+              type="email" 
+              id="regEmail" 
+              name="email" 
+              class="unifit-form-input" 
+              placeholder="seu.email@exemplo.com" 
+              required 
+              autocomplete="email"
+              aria-required="true"
+              aria-describedby="emailErrorMsg"
+            >
+          </div>
+          <div id="emailErrorMsg" class="unifit-field-error"></div>
+        </div>
+
+        <!-- Campo Senha -->
+        <div class="unifit-form-group">
+          <label for="regPassword" class="unifit-form-label">Senha de Acesso</label>
+          <div class="unifit-input-wrapper">
+            <i class="fa-solid fa-lock unifit-input-icon"></i>
+            <input 
+              type="password" 
+              id="regPassword" 
+              name="password" 
+              class="unifit-form-input" 
+              placeholder="Mínimo 6 caracteres" 
+              required 
+              autocomplete="new-password"
+              aria-required="true"
+              aria-describedby="passwordErrorMsg"
+            >
+            <button 
+              type="button" 
+              id="toggleRegPasswordBtn" 
+              class="unifit-btn-toggle-password" 
+              title="Mostrar ou ocultar senha"
+              aria-label="Mostrar ou ocultar senha"
+            >
+              <i id="toggleRegPasswordIcon" class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+          <div id="passwordErrorMsg" class="unifit-field-error"></div>
+        </div>
+
+        <!-- Indicador de Requisitos da Senha -->
+        <div class="unifit-password-rules" id="passwordRulesBox">
+          <div class="unifit-rule-item" id="ruleLength">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Pelo menos 6 caracteres</span>
+          </div>
+          <div class="unifit-rule-item" id="ruleAlphaNum">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Combinação de letras e números (recomendado)</span>
+          </div>
+        </div>
+
+        <!-- Campo Confirmação de Senha -->
+        <div class="unifit-form-group">
+          <label for="regConfirmPassword" class="unifit-form-label">Confirme sua Senha</label>
+          <div class="unifit-input-wrapper">
+            <i class="fa-solid fa-shield-halved unifit-input-icon"></i>
+            <input 
+              type="password" 
+              id="regConfirmPassword" 
+              name="confirmPassword" 
+              class="unifit-form-input" 
+              placeholder="Digite a senha novamente" 
+              required 
+              autocomplete="new-password"
+              aria-required="true"
+              aria-describedby="confirmPasswordErrorMsg"
+            >
+            <button 
+              type="button" 
+              id="toggleRegConfirmPasswordBtn" 
+              class="unifit-btn-toggle-password" 
+              title="Mostrar ou ocultar confirmação de senha"
+              aria-label="Mostrar ou ocultar confirmação de senha"
+            >
+              <i id="toggleRegConfirmPasswordIcon" class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+          <div id="confirmPasswordErrorMsg" class="unifit-field-error"></div>
+        </div>
+
+        <!-- Checkbox de Aceitação dos Termos e Privacidade -->
+        <div class="unifit-terms-group">
+          <label class="unifit-checkbox-label">
+            <input type="checkbox" id="regTerms" name="terms" required aria-required="true">
+            <span>
+              Declaro que li e concordo com os 
+              <a href="#" id="linkTermsModal">Termos de Uso</a> e a 
+              <a href="#" id="linkPrivacyModal">Política de Privacidade</a> do UniFit.
+            </span>
+          </label>
+          <div id="termsErrorMsg" class="unifit-field-error"></div>
+
+          <label class="unifit-checkbox-label" style="margin-top: 0.75rem; font-size: 0.8rem;">
+            <input type="checkbox" id="regRequireConfirmation" name="requireConfirmation">
+            <span>Testar ativação com confirmação de e-mail (código de 6 dígitos)</span>
+          </label>
+        </div>
+
+        <!-- Botão Criar Conta -->
+        <button type="submit" id="btnSubmitRegister" class="unifit-btn-submit">
+          <span class="unifit-spinner" aria-hidden="true"></span>
+          <i class="fa-solid fa-user-plus unifit-btn-icon"></i>
+          <span id="btnSubmitRegisterText">Criar Minha Conta</span>
+        </button>
+      </form>
+
+      <!-- ====================================================================
+           ETAPA 2: CONFIRMAÇÃO DE E-MAIL (QUANDO EXIGIDA)
+           ==================================================================== -->
+      <div id="confirmationPanel">
+        <div style="margin-bottom: 1.5rem;">
+          <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(34, 197, 94, 0.15); border: 2px solid var(--reg-primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem auto;">
+            <i class="fa-solid fa-envelope-circle-check" style="color: #4ADE80; font-size: 1.8rem;"></i>
+          </div>
+          <h2 style="font-size: 1.35rem; font-weight: 800; color: #FFFFFF; margin: 0 0 0.5rem 0;">Verifique seu E-mail</h2>
+          <p style="font-size: 0.9rem; color: var(--reg-text-muted); margin: 0; line-height: 1.5;">
+            Enviamos um código de confirmação para <strong id="confirmEmailDisplay" style="color: #FFFFFF;"></strong>. Digite-o abaixo para ativar seu acesso.
+          </p>
+        </div>
+
+        <form id="confirmEmailForm" novalidate>
+          <div class="unifit-form-group">
+            <label for="confirmCodeInput" class="unifit-form-label">Código de 6 Dígitos</label>
+            <div class="unifit-input-wrapper">
+              <i class="fa-solid fa-key unifit-input-icon"></i>
+              <input 
+                type="text" 
+                id="confirmCodeInput" 
+                class="unifit-form-input" 
+                placeholder="123456" 
+                maxlength="6" 
+                style="text-align: center; letter-spacing: 4px; font-weight: 700; font-size: 1.2rem;" 
+                required
+              >
+            </div>
+            <div id="confirmCodeErrorMsg" class="unifit-field-error"></div>
+          </div>
+
+          <button type="submit" id="btnConfirmEmailSubmit" class="unifit-btn-submit">
+            <span class="unifit-spinner" aria-hidden="true"></span>
+            <i class="fa-solid fa-check unifit-btn-icon"></i>
+            <span>Confirmar e Ativar Conta</span>
+          </button>
+        </form>
+
+        <div style="margin-top: 1.25rem; font-size: 0.85rem; color: var(--reg-text-muted);">
+          Não recebeu o código? 
+          <a href="#" id="linkResendConfirmCode" style="color: var(--reg-primary); text-decoration: none; font-weight: 600;">
+            Reenviar código
+          </a>
+        </div>
+      </div>
+
+      <!-- DIVISOR & FOOTER -->
+      <div class="unifit-register-divider">ou</div>
+
+      <div class="unifit-register-footer">
+        Já possui uma conta? 
+        <a href="login.html" id="linkGoToLogin">Fazer login</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal Simples de Termos e Privacidade -->
+  <div id="termsDialog" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; align-items: center; justify-content: center; padding: 1rem; backdrop-filter: blur(8px);">
+    <div style="background: #111827; border: 1px solid var(--reg-border); border-radius: 16px; padding: 2rem; max-width: 520px; width: 100%; max-height: 80vh; overflow-y: auto; text-align: left; box-sizing: border-box;">
+      <h3 id="termsDialogTitle" style="color: #FFFFFF; font-size: 1.25rem; margin-bottom: 1rem;">Termos de Uso do UniFit</h3>
+      <div id="termsDialogBody" style="font-size: 0.9rem; color: #9CA3AF; line-height: 1.6; margin-bottom: 1.5rem;">
+        <p>Ao se cadastrar no UniFit, você concorda com o uso de dados de treinamento para cálculo fisiológico de periodização, ajuste de volume e sugestão de cargas seguras.</p>
+        <p style="margin-top: 0.75rem;">Seus dados corporais e registros fotográficos permanecem estritamente sob sua posse de forma privada. O UniFit não comercializa dados pessoais.</p>
+        <p style="margin-top: 0.75rem;">Consulte sempre um profissional de saúde antes de iniciar treinamentos de alta intensidade se possuir histórico de cardiopatias ou lesões graves.</p>
+      </div>
+      <button type="button" id="btnTermsDialogClose" class="unifit-btn-submit" style="padding: 0.75rem 1.5rem;">
+        Entendido e Fechar
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts e Serviços do UniFit -->
+  <script src="js/services/storage-service.js"></script>
+  <script src="js/services/api-service.js"></script>
+  <script src="js/utils/validators.js"></script>
+  <script src="js/algorithm.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/services/auth-service.js"></script>
+
+  <!-- Controlador Específico do Cadastro -->
+  <script src="js/register.js"></script>
+</body>
+
+</html>
