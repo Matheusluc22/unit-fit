@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B0F19">
+  <meta name="description" content="Acesse sua conta UniFit. Treinos personalizados, periodização e evolução de musculação.">
+  <title>Entrar — UniFit | Plataforma Fitness Inteligente</title>
+
+  <!-- Google Fonts & FontAwesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Estilos Isolados da Página de Login -->
+  <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body class="unifit-auth-body">
+
+  <!-- Header Superior -->
+  <header class="unifit-auth-header">
+    <a href="index.html" class="unifit-auth-logo" title="Voltar ao site UniFit">
+      <img src="logo.jpg" alt="UniFit Logo" onerror="this.style.display='none'">
+      <span>Uni<span class="highlight-neon">Fit</span></span>
+    </a>
+
+    <a href="index.html" class="unifit-auth-back-link">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>Voltar ao Site</span>
+    </a>
+  </header>
+
+  <!-- Container Central -->
+  <main class="unifit-auth-wrapper">
+    <div class="unifit-auth-card">
+
+      <!-- CABEÇALHO DO CARD -->
+      <div class="unifit-auth-card-header">
+        <span class="unifit-auth-badge">
+          <i class="fa-solid fa-shield-halved"></i> Acesso Seguro
+        </span>
+        <h1 class="unifit-auth-title">Acesse sua Conta <span class="highlight-neon">UniFit</span></h1>
+        <p class="unifit-auth-subtitle">Informe suas credenciais para visualizar sua periodização, treinos e evolução.</p>
+      </div>
+
+      <!-- ALERTA DE FEEDBACK (ERRO / SUCESSO) -->
+      <div id="loginAlert" class="unifit-auth-alert" role="alert" aria-live="assertive">
+        <i id="loginAlertIcon" class="fa-solid fa-circle-exclamation"></i>
+        <span id="loginAlertMessage"></span>
+      </div>
+
+      <!-- ====================================================================
+           FORMULÁRIO 1: LOGIN PRINCIPAL
+           ==================================================================== -->
+      <form id="loginForm" novalidate autocomplete="on">
+
+        <!-- Campo E-mail -->
+        <div class="unifit-form-group">
+          <label for="loginEmail" class="unifit-form-label">E-mail</label>
+          <div class="unifit-input-wrapper">
+            <i class="fa-solid fa-envelope unifit-input-icon"></i>
+            <input 
+              type="email" 
+              id="loginEmail" 
+              name="email"
+              class="unifit-form-input" 
+              placeholder="ex: seu.email@exemplo.com" 
+              required 
+              autocomplete="email"
+              aria-required="true"
+              aria-describedby="emailErrorMsg"
+            >
+          </div>
+          <div id="emailErrorMsg" class="unifit-field-error"></div>
+        </div>
+
+        <!-- Campo Senha com Botão de Mostrar/Ocultar -->
+        <div class="unifit-form-group">
+          <label for="loginPassword" class="unifit-form-label">Senha</label>
+          <div class="unifit-input-wrapper">
+            <i class="fa-solid fa-lock unifit-input-icon"></i>
+            <input 
+              type="password" 
+              id="loginPassword" 
+              name="password"
+              class="unifit-form-input" 
+              placeholder="Sua senha de acesso" 
+              required 
+              autocomplete="current-password"
+              aria-required="true"
+              aria-describedby="passwordErrorMsg"
+            >
+            <button 
+              type="button" 
+              id="togglePasswordBtn" 
+              class="unifit-btn-toggle-password" 
+              title="Mostrar ou ocultar senha" 
+              aria-label="Mostrar ou ocultar senha"
+            >
+              <i id="togglePasswordIcon" class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+          <div id="passwordErrorMsg" class="unifit-field-error"></div>
+        </div>
+
+        <!-- Opções: Lembrar-me e Esqueci a Senha -->
+        <div class="unifit-auth-options-row">
+          <label class="unifit-checkbox-label">
+            <input type="checkbox" id="rememberMe" name="rememberMe">
+            <span>Manter conectado</span>
+          </label>
+
+          <a href="#" id="linkForgotPassword" class="unifit-link-forgot">
+            Esqueceu a senha?
+          </a>
+        </div>
+
+        <!-- Botão Entrar -->
+        <button type="submit" id="btnSubmitLogin" class="unifit-btn-submit">
+          <span class="unifit-spinner" aria-hidden="true"></span>
+          <i class="fa-solid fa-arrow-right-to-bracket unifit-btn-icon"></i>
+          <span id="btnSubmitText">Entrar na Plataforma</span>
+        </button>
+      </form>
+
+      <!-- ====================================================================
+           FORMULÁRIO 2: RECUPERAÇÃO DE SENHA (TOGGLE INLINE)
+           ==================================================================== -->
+      <div id="recovery-form-container">
+        <div class="unifit-auth-card-header" style="margin-bottom: 1.25rem;">
+          <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; color:#FFFFFF;">
+            Recuperar Acesso
+          </h2>
+          <p style="font-size: 0.85rem; color: var(--login-text-muted); margin: 0;">
+            Informe seu e-mail cadastrado para redefinir sua senha.
+          </p>
+        </div>
+
+        <!-- Etapa 1: Enviar Código -->
+        <form id="recoveryRequestForm" novalidate>
+          <div class="unifit-form-group">
+            <label for="recoveryEmail" class="unifit-form-label">E-mail Cadastrado</label>
+            <div class="unifit-input-wrapper">
+              <i class="fa-solid fa-envelope unifit-input-icon"></i>
+              <input type="email" id="recoveryEmail" class="unifit-form-input" placeholder="seu.email@exemplo.com" required>
+            </div>
+            <div id="recoveryEmailErrorMsg" class="unifit-field-error"></div>
+          </div>
+
+          <button type="submit" id="btnSendRecoveryCode" class="unifit-btn-submit">
+            <span class="unifit-spinner" aria-hidden="true"></span>
+            <i class="fa-solid fa-paper-plane unifit-btn-icon"></i>
+            <span>Enviar Código de Recuperação</span>
+          </button>
+        </form>
+
+        <!-- Etapa 2: Validar Código e Nova Senha (inicialmente oculta) -->
+        <form id="recoveryResetForm" style="display: none; margin-top: 1rem;" novalidate>
+          <div class="unifit-form-group">
+            <label for="recoveryCode" class="unifit-form-label">Código de 6 Dígitos</label>
+            <div class="unifit-input-wrapper">
+              <i class="fa-solid fa-key unifit-input-icon"></i>
+              <input type="text" id="recoveryCode" class="unifit-form-input" placeholder="123456" maxlength="6" required>
+            </div>
+          </div>
+
+          <div class="unifit-form-group">
+            <label for="recoveryNewPassword" class="unifit-form-label">Nova Senha</label>
+            <div class="unifit-input-wrapper">
+              <i class="fa-solid fa-lock unifit-input-icon"></i>
+              <input type="password" id="recoveryNewPassword" class="unifit-form-input" placeholder="Mínimo de 6 caracteres" required>
+            </div>
+          </div>
+
+          <button type="submit" id="btnApplyNewPassword" class="unifit-btn-submit">
+            <span class="unifit-spinner" aria-hidden="true"></span>
+            <i class="fa-solid fa-check unifit-btn-icon"></i>
+            <span>Salvar Nova Senha</span>
+          </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 1.25rem;">
+          <a href="#" id="linkBackToLogin" class="unifit-link-forgot" style="font-size: 0.88rem;">
+            ← Voltar para o Login
+          </a>
+        </div>
+      </div>
+
+      <!-- CREDENCIAIS RÁPIDAS DE DEMONSTRAÇÃO -->
+      <div class="unifit-demo-accounts">
+        <div class="unifit-demo-accounts-title">
+          <i class="fa-solid fa-key"></i> Contas de Demonstração Opcionais (Sandbox Local):
+        </div>
+        <div class="unifit-demo-buttons">
+          <button type="button" class="unifit-btn-demo" onclick="fillDemoCredentials('carlos@unifit.com', '123456')">
+            🏋️ Atleta (carlos@unifit.com)
+          </button>
+          <button type="button" class="unifit-btn-demo" onclick="fillDemoCredentials('admin@unifit.app', 'admin123')">
+            🛡️ Admin (admin@unifit.app)
+          </button>
+        </div>
+      </div>
+
+      <!-- DIVISOR & FOOTER -->
+      <div class="unifit-auth-divider">ou</div>
+
+      <div class="unifit-auth-footer">
+        Ainda não tem uma conta? 
+        <a href="register.html" id="linkSignup">Criar conta gratuitamente</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Scripts e Serviços do UniFit -->
+  <script src="js/services/storage-service.js"></script>
+  <script src="js/services/api-service.js"></script>
+  <script src="js/utils/validators.js"></script>
+  <script src="js/algorithm.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/services/auth-service.js"></script>
+
+  <!-- Controlador Específico do Login -->
+  <script src="js/login.js"></script>
+</body>
+
+</html>
